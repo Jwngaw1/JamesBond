@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Bond (007)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --accent: #2563eb;
+    --bg: #e2e8f0;
+    --panel: #ffffff;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: #0f172a;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .sidebar {
+    width: 420px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.06);
+    z-index: 10;
+  }
+  .sidebar-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 15px 20px;
+  }
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .sidebar-header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #bfdbfe;
+  }
+  .sidebar-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .section-title {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    font-weight: 700;
+    margin: 14px 0 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  .form-group { margin-bottom: 9px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px; color: #334155; }
+  input, select, textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+  }
+  .scheme-badge {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .sidebar-footer {
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; flex: 0.45; }
+  .btn-secondary:hover { background: #cbd5e1; }
+
+
+  .workspace {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    padding: 18mm 18mm;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page-content { flex: 1; display: flex; flex-direction: column; }
+  .page-footer {
+    text-align: center;
+    font-weight: bold;
+    font-size: 12.5px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+  }
+  h1, h2, h3 { text-align: center; margin: 5px 0; }
+
+  /* Enhanced Executive Cover Page (Page 1) */
+  .cover-frame {
+    flex: 1;
+    border: 3px double #1e3a8a;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%, #ffffff 85%, #f8fafc 100%);
+    position: relative;
+  }
+  .cover-top-bar {
+    text-align: center;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 14px;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .cover-main-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #0f172a;
+    margin: 4px 0;
+  }
+  .cover-subtitle {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+  }
+  .cover-project-banner {
+    background: #eff6ff;
+    border-left: 5px solid #1e3a8a;
+    border-right: 5px solid #1e3a8a;
+    border-top: 1px solid #bfdbfe;
+    border-bottom: 1px solid #bfdbfe;
+    padding: 22px 18px;
+    text-align: center;
+    margin: 18px 0;
+    border-radius: 6px;
+  }
+  .cover-project-banner .on-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #64748b;
+    margin: 0 0 6px;
+  }
+  .cover-project-banner h1 {
+    font-size: 24px;
+    color: #1e3a8a;
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  #p_proj {
+    outline: none;
+    min-height: 32px;
+    cursor: text;
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+  #p_proj:hover, #p_proj:focus {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 0 1.5px #93c5fd;
+  }
+  #p_proj:empty:before {
+    content: attr(data-placeholder);
+    color: #94a3b8;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  @media print {
+
+    #p_proj:empty:before { content: ""; }
+    #p_proj { background: transparent !important; box-shadow: none !important; }
+  }
+  .cover-scheme-pill {
+    display: inline-block;
+    background: #ffffff;
+    border: 1.5px solid #1e3a8a;
+    color: #1e3a8a;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 4px;
+  }
+  .cover-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0 16px;
+  }
+  .highlight-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 10px 8px;
+    text-align: center;
+    border-radius: 5px;
+  }
+  .highlight-box .hl-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .highlight-box .hl-val {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 3px;
+  }
+  .cover-details-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .cover-details-header {
+    background: #1e3a8a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 7px 14px;
+    text-transform: uppercase;
+  }
+  .cover-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 13px;
+  }
+  .cover-details-table td {
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 14px;
+  }
+  .cover-details-table tr:last-child td { border-bottom: none; }
+  .cover-details-table td.lbl {
+    width: 36%;
+    font-weight: 700;
+    color: #334155;
+    background: #f8fafc;
+  }
+  .cover-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .cover-box-small {
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 10px 14px;
+    background: #ffffff;
+  }
+  .cover-box-small .box-head {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #1e293b;
+    padding: 6.5px 9px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+  .num { text-align: right; }
+  .bold-row td { font-weight: 700; background: #f8fafc; }
+
+  @page {
+    margin: 12mm;
+  }
+
+  @media print {
+    body {
+      display: block;
+      height: auto;
+      overflow: visible;
+      background: #fff;
+    }
+    .sidebar { display: none !important; }
+    .workspace {
+      display: block;
+      padding: 0;
+      overflow: visible;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+      min-height: 272mm;
+      width: 100%;
+      padding: 8mm;
+    }
+    .page:last-child { page-break-after: auto; }
+    .cover-frame {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover-project-banner, .cover-details-header, .highlight-box, .cover-details-table td.lbl {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h2>James Bond (007)</h2>
+    <div style="margin-top:8px; font-size:12px; color:#e0f2fe; line-height:1.45; letter-spacing:0.2px;">
+      <div>&ldquo;My name&#39;s Bond.James Bond.&rdquo;</div>
+      <div style="padding-left:68px;">&ldquo;Licence to kill.&rdquo;</div>
+      <div style="padding-left:52px; margin-top:8px; color:#ffffff;">Designed by..</div>
+      <div style="padding-left:92px; color:#ffffff; font-weight:500;">Mr.Lona (Jwngaw)</div>
+    </div>
+  </div>
+  <div class="sidebar-body">
+    <div class="section-title">Saved Reports (Beneficiary History)</div>
+    <div class="form-group" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:9px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
+        <button type="button" onclick="saveCurrentReport()" style="flex:1; background:#15803d; color:#fff; border:none; border-radius:4px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;">Save Current Report</button>
+        <button type="button" id="updateLoadedBtn" onclick="updateLoadedReport()" style="display:none; background:#d97706; color:#fff; border:none; border-radius:4px; padding:6px 9px; font-size:11.5px; font-weight:700; cursor:pointer;">Update</button>
+        <button type="button" onclick="clearAllSavedReports()" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:4px; padding:6px 8px; font-size:11px; font-weight:600; cursor:pointer;">Clear All</button>
+      </div>
+      <div id="loadedReportBanner" style="display:none; font-size:11px; color:#92400e; background:#fef3c7; border:1px solid #fde68a; border-radius:4px; padding:4px 7px; margin-bottom:7px;"></div>
+      <div style="display:grid; grid-template-columns: 1.35fr 1fr; gap:6px; margin-bottom:7px;">
+        <input id="savedSearchInput" type="text" placeholder="Search name or project..." oninput="renderSavedReportsList()" style="padding:5px 7px; font-size:11.5px; background:#ffffff;">
+        <select id="savedFilterCat" onchange="renderSavedReportsList()" style="padding:5px 6px; font-size:11.5px; background:#ffffff;">
+          <option value="ALL" selected>All Categories</option>
+          <option value="ST">ST</option>
+          <option value="SC">SC</option>
+          <option value="OBC">OBC</option>
+          <option value="Women">Women</option>
+          <option value="Minority">Minority</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div id="savedReportsList" style="display:flex; flex-direction:column; gap:6px; max-height:190px; overflow-y:auto;"></div>
+      <div style="margin-top:8px; padding-top:7px; border-top:1px dashed #cbd5e1;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <button type="button" id="toggleTrashBtn" onclick="toggleDeletedHistory()" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:700; cursor:pointer;">Deleted History (0)</button>
+          <button type="button" id="emptyTrashBtn" onclick="emptyDeletedHistory()" style="display:none; background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">Empty Trash</button>
+        </div>
+        <div id="deletedHistoryWrap" style="display:none; margin-top:6px; background:#fff1f2; border:1px solid #fecdd3; border-radius:5px; padding:6px;">
+          <div style="font-size:10.5px; color:#9f1239; font-weight:700; margin-bottom:5px;">Recently Deleted Reports (Click Restore to recover)</div>
+          <div id="deletedReportsList" style="display:flex; flex-direction:column; gap:5px; max-height:150px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">1. Select Scheme / Business Type</div>
+    <div class="form-group">
+      <label>Scheme / Project Category</label>
+      <select id="scheme" onchange="applySchemeDefaults()">
+        <option value="SWAVALAMBAN" selected>Swavalamban Scheme (Tripura / MSME)</option>
+        <option value="GROCERY">Grocery Shop / General Store (MSME / Retail)</option>
+        <option value="PMEGP">PMEGP (Prime Minister's Employment Generation Programme)</option>
+        <option value="MUDRA">PMMY - Pradhan Mantri Mudra Yojana (Shishu / Kishore / Tarun)</option>
+        <option value="PMFME">PMFME (Food Processing Micro Enterprises)</option>
+        <option value="STANDUP">Stand-Up India Scheme (SC/ST & Women)</option>
+        <option value="GENERAL">General MSME / Bank Term Loan</option>
+      </select>
+    </div>
+    <div id="schemeInfo" class="scheme-badge"></div>
+
+    <div class="section-title">2. Promoter & Business Profile</div>
+    <div class="form-group">
+      <label>Promoter / Beneficiary Name</label>
+      <div style="display:grid; grid-template-columns: 82px 1fr; gap:8px;">
+        <select id="titlePrefix" onchange="calc()">
+          <option value="">(None)</option>
+          <option value="Mr.">Mr.</option>
+          <option value="Mrs.">Mrs.</option>
+          <option value="Ms." selected>Ms.</option>
+          <option value="Shri">Shri</option>
+          <option value="Smt.">Smt.</option>
+        </select>
+        <input id="name" value="Laxmi Chakma" oninput="calc()">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Social Category</label>
+        <select id="cat" onchange="calc()">
+          <option value="ST" selected>ST</option>
+          <option value="SC">SC</option>
+          <option value="OBC">OBC</option>
+          <option value="Women">Women</option>
+          <option value="Minority">Minority</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Area / Location Type</label>
+        <select id="areaType" onchange="calc()">
+          <option value="Rural" selected>Rural</option>
+          <option value="Urban">Urban</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Sector / Activity Type</label>
+      <select id="sector" onchange="onSectorChange()">
+        <option value="Service / Transport" selected>Service / Transport</option>
+        <option value="Hardware &amp; Building Materials">Hardware &amp; Building Materials</option>
+        <option value="Electrical &amp; Electronics">Electrical &amp; Electronics</option>
+        <option value="Hardware &amp; Electrical Store">Hardware &amp; Electrical Store</option>
+        <option value="Bhusimal / Grocery &amp; Provision Store">Bhusimal / Grocery &amp; Provision Store</option>
+        <option value="Agriculture &amp; Crop Cultivation (Paddy, Vegetables, Plantation, Polyhouse)">Agriculture &amp; Crop Cultivation (Paddy, Vegetables, Plantation, Polyhouse)</option>
+        <option value="Manufacturing">Manufacturing</option>
+        <option value="Trading / Retail">Trading / Retail</option>
+        <option value="Food Processing">Food Processing</option>
+        <option value="Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)">Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)</option>
+      </select>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Relation (S/o, W/o, D/o)</label>
+        <select id="relType" onchange="calc()">
+          <option value="S/o" selected>S/o</option>
+          <option value="W/o">W/o</option>
+          <option value="D/o">D/o</option>
+          <option value="C/o">C/o</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Guardian Name</label>
+        <input id="guardianName" value="" placeholder="Enter Guardian Name" oninput="calc()">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Full Address</label>
+      <textarea id="addr" rows="2" oninput="calc()">Vill+P.O - Uttar Machmara, P.S - Pecharthal, 799263</textarea>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Proposed Bank & Branch</label>
+        <input id="bankName" value="Tripura Gramin Bank / SBI" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label>Employment Generation</label>
+        <input id="emp" value="02 Persons (Self + 1)" oninput="calc()">
+      </div>
+    </div>
+
+    <div class="section-title">3. Project Cost & Capital Structure</div>
+    <div class="form-group" id="projPickerWrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+        <label style="margin:0;">Project / Unit / Shop Name</label>
+        <label style="margin:0; font-size:10.5px; color:#15803d; font-weight:700; display:flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" id="autoGenerateFromProj" checked style="width:auto; margin:0; accent-color:#15803d;"> Auto-Generate Items &amp; Calc
+        </label>
+      </div>
+      <div style="display:flex; gap:5px; align-items:stretch;">
+        <input id="proj" value="" placeholder="Type e.g. Poultry, Fish, Grocery, Hardware, EV Auto..." oninput="syncProj(this.value); renderProjDropdown(true);" style="flex:1;">
+        <button type="button" id="projDropdownBtn" onclick="toggleProjDropdown(event)" style="background:#1e3a8a; color:#fff; border:none; border-radius:5px; padding:0 11px; font-size:13px; font-weight:700; cursor:pointer; flex-shrink:0;">&#9662;</button>
+      </div>
+      <div id="projAutoStatus" style="display:none; font-size:10.5px; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; border-radius:4px; padding:3px 7px; margin-top:4px;"></div>
+      <div id="projDropdownMenu" style="display:none; margin-top:4px; background:#ffffff; border:1.5px solid #2563eb; border-radius:6px; box-shadow:0 6px 16px rgba(15,23,42,0.15); max-height:190px; overflow-y:auto;"></div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label id="lblItem1">Machinery / Vehicle Cost (Rs.)</label>
+        <input id="item1Cost" type="number" value="399500" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label id="lblItem2">Tools / Insurance / Papers (Rs.)</label>
+        <input id="item2Cost" type="number" value="14500" oninput="calc()">
+      </div>
+    </div>
+    <div class="form-group" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:9px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+        <label style="margin:0; color:#1e3a8a;">Sector Options (a, b, c, d, e... Auto Amount)</label>
+        <button type="button" onclick="loadSectorBundle()" style="background:#1e3a8a; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;">Load Set</button>
+        <button type="button" onclick="addSubItem()" style="background:#2563eb; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;">+ Row</button>
+        <button type="button" onclick="clearAllSubItems()" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;">Clear</button>
+      </div>
+      <div style="margin-bottom:6px;">
+        <select id="sectorPresetCat" onchange="renderSectorPresets()" style="padding:5px 7px; font-size:11.5px; background:#eff6ff; border-color:#93c5fd; color:#1e3a8a; font-weight:600;">
+          <option value="TRANSPORT" selected>Service / Transport (Vehicle, Insurance, Registration, Battery, GPS, Accessories)</option>
+          <option value="HARDWARE">Hardware &amp; Building Materials (Cement, TMT Bars, Bricks/Sand, Locks/Hinges, Tools, Racks)</option>
+          <option value="ELECTRICAL">Electrical &amp; Electronics (Wires/Cables, MCB/DB/Switches, LED/Fans, Inverter/Stabilizer, Fittings)</option>
+          <option value="HW_ELEC_COMBO">Hardware &amp; Electrical Combined (Cement/TMT, Pipes/Sanitary, Wires/MCB, LED/Fans, Tools/Racks)</option>
+          <option value="BHUSIMAL">Bhusimal / Grocery Shop (Rice, Dal, Atta, Mustard/Refined Oil, Spices, Sugar/Tea, Soap, Racks &amp; Scale)</option>
+          <option value="AGRICULTURE">Agriculture &amp; Crop Cultivation (Power Tiller, Irrigation Pump, Seeds, Fertilizers, Sprayer, Fencing/Polyhouse)</option>
+          <option value="MANUFACTURING">Manufacturing / Machinery (Rubber Scrap Machine, Motor, Cutting, Welding, Tools)</option>
+          <option value="TRADING">Trading / Cloth &amp; Retail (Jeans, Shirt, T-Shirt, Trouser, Pant, Racks)</option>
+          <option value="FOOD">Food Processing / Bakery &amp; Mill (Bakery Oven, Mixer, Sealer, Raw Material &amp; Packaging, Setup)</option>
+          <option value="AGRI_FISH">Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle, Piggery, Feed &amp; Medicines)</option>
+        </select>
+      </div>
+      <div id="sectorPresetButtons" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:7px;"></div>
+      <div style="display:grid; grid-template-columns: 1.4fr 1fr auto; gap:6px; margin-bottom:7px;">
+        <input id="newItemName" type="text" placeholder="Type custom item name (a, b, c, d, e...)..." style="padding:5px 7px; font-size:12px;">
+        <input id="newItemAmt" type="number" step="100" min="0" placeholder="Amount (Rs.)" style="padding:5px 7px; font-size:12px;">
+        <button type="button" onclick="addFromQuickInputs()" style="background:#0f766e; color:#fff; border:none; border-radius:4px; padding:5px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">Add</button>
+      </div>
+      <div id="subItemsList" style="display:flex; flex-direction:column; gap:6px;"></div>
+      <div id="subItemsHint" style="font-size:11px; color:#475569; margin-top:5px;">Click <b>Load Sector Set</b> or individual item buttons to auto-generate a), b), c), d), e)... amounts in Section A.</div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label id="lblWorkCap">Working Capital / Stock (Rs.)</label>
+        <input id="workCap" type="number" value="0" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label>Land & Building / Shop</label>
+        <input id="land" value="Own" oninput="calc()">
+      </div>
+    </div>
+
+    <div class="section-title">4. Loan Margin & Repayment Tenure</div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Promoter Margin (%)</label>
+        <input id="marginPct" type="number" step="0.5" value="5" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label>Interest Rate (% P.A.)</label>
+        <input id="rate" type="number" step="0.1" value="11" oninput="calc()">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Loan Tenure (1-10 Years)</label>
+      <select id="tenure" onchange="calc()">
+        <option value="1">1 Year (12 Months)</option>
+        <option value="2">2 Years (24 Months)</option>
+        <option value="3">3 Years (36 Months)</option>
+        <option value="4">4 Years (48 Months)</option>
+        <option value="5" selected>5 Years (60 Months)</option>
+        <option value="6">6 Years (72 Months)</option>
+        <option value="7">7 Years (84 Months)</option>
+        <option value="8">8 Years (96 Months)</option>
+        <option value="9">9 Years (108 Months)</option>
+        <option value="10">10 Years (120 Months)</option>
+      </select>
+    </div>
+
+    <div class="section-title">5. Monthly Revenue & Operating Expenses</div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Monthly Gross Income / Sales (Rs.)</label>
+        <input id="mIncome" type="number" value="35000" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label id="lblOpEx">Monthly Raw Material / Stock Purchase (Rs.)</label>
+        <input id="mOpEx" type="number" value="0" oninput="calc()">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Monthly Staff Wages / Rent (Rs.)</label>
+        <input id="mWages" type="number" value="0" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label>Depreciation (% P.A.)</label>
+        <input id="depRate" type="number" step="0.5" value="10" oninput="calc()">
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <button class="btn btn-secondary" onclick="applySchemeDefaults()">Reset</button>
+    <button class="btn btn-primary" onclick="triggerPrintOrPdf()">Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <!-- PAGE 1: DECORATED COVER PAGE -->
+  <div class="page">
+    <div class="page-content">
+      <div class="cover-frame">
+        <div>
+          <div class="cover-top-bar">
+            <div class="cover-main-title">PROJECT REPORT</div>
+            <div class="cover-subtitle">FOR BANK FINANCE &amp; SELF-EMPLOYMENT VENTURE</div>
+          </div>
+
+          <div class="cover-project-banner">
+            <p class="on-label">PROPOSED PROJECT / ENTERPRISE</p>
+            <h1 id="p_proj" contenteditable="true" data-placeholder="Enter Project Name (e.g. Fisheries, EV Auto, Grocery/Retail Shop, Rubber Scrap Machine)" oninput="syncProjFromCover(this.innerText)"></h1>
+            <p id="p_mudra_cat" style="margin:8px 0 0; font-size:13px; font-weight:700; color:#1d4ed8;"></p>
+          </div>
+
+          <div class="cover-highlights">
+            <div class="highlight-box">
+              <div class="hl-label">Total Project Cost</div>
+              <div class="hl-val" id="c_cost"></div>
+            </div>
+            <div class="highlight-box">
+              <div class="hl-label" id="c_loan_lbl">Bank Loan</div>
+              <div class="hl-val" id="c_loan" style="color:#1e3a8a;"></div>
+            </div>
+            <div class="highlight-box">
+              <div class="hl-label" id="c_margin_lbl">Promoter Margin</div>
+              <div class="hl-val" id="c_margin"></div>
+            </div>
+          </div>
+
+          <div class="cover-details-card">
+            <div class="cover-details-header">Promoter &amp; Enterprise Particulars</div>
+            <table class="cover-details-table">
+              <tr>
+                <td class="lbl">Name of the Promoter</td>
+                <td id="p_name" style="font-weight:700; font-size:14.5px; color:#0f172a;"></td>
+              </tr>
+              <tr id="row_guardian">
+                <td class="lbl" id="p_rel_lbl">S/o / W/o / D/o</td>
+                <td id="p_guardian" style="font-weight:600; color:#0f172a;"></td>
+              </tr>
+              <tr>
+                <td class="lbl">Address &amp; Location</td>
+                <td id="p_addr"></td>
+              </tr>
+              <tr>
+                <td class="lbl">Social Category &amp; Area</td>
+                <td><span id="p_cat" style="font-weight:700;"></span> &nbsp;(&nbsp;<span id="p_area"></span>&nbsp;)</td>
+              </tr>
+              <tr>
+                <td class="lbl">Sector / Activity</td>
+                <td id="c_sector"></td>
+              </tr>
+              <tr>
+                <td class="lbl">Loan Repayment Period</td>
+                <td id="c_tenure" style="font-weight:600;"></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="cover-bottom-grid">
+          <div class="cover-box-small">
+            <div class="box-head">Submitted To (Financing Bank)</div>
+            <p id="p_bank" style="margin:4px 0 0; font-size:13.5px; font-weight:700; color:#0f172a;"></p>
+            <p style="margin:4px 0 0; font-size:12px; color:#475569;">For Sanction of Term Loan / Working Capital</p>
+          </div>
+          <div class="cover-box-small" style="text-align:right;">
+            <div class="box-head" style="text-align:right;">Submitted By (Applicant)</div>
+            <p id="c_sign_name" style="margin:14px 0 2px; font-size:14px; font-weight:700; color:#0f172a;"></p>
+            <p style="margin:0; font-size:11.5px; color:#64748b;">Signature of the Promoter</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer">PAGE - 1</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="page-content">
+      <h2 id="p2_heading">PROJECT PROFILE</h2>
+      <table>
+        <tr><th style="width:45%;">Particulars</th><th>Details</th></tr>
+        <tr><td>1. Name of the Scheme / Category</td><td id="t_scheme"></td></tr>
+        <tr><td>2. Name of the Promoter & Address</td><td id="t_addr"></td></tr>
+        <tr><td>3. Social Category & Area</td><td id="t_cat_area"></td></tr>
+        <tr><td>5. Sector / Nature of Activity</td><td id="t_sector"></td></tr>
+        <tr><td>6. Total Project Cost</td><td id="t_cost"></td></tr>
+        <tr><td>7. Fixed Capital</td><td id="t_fixed"></td></tr>
+        <tr><td id="t_work_lbl">8. Working Capital</td><td id="t_work"></td></tr>
+        <tr><td id="t_loan_lbl">9. Bank Term Loan</td><td id="t_loan"></td></tr>
+        <tr><td id="t_margin_lbl">10. Promoter Contribution (Margin Money)</td><td id="t_margin"></td></tr>
+        <tr><td>11. Repayment Period</td><td id="t_tenure"></td></tr>
+        <tr><td>12. Employment Provision</td><td id="t_emp"></td></tr>
+        <tr><td>13. Total Annual Cost of Production / Service</td><td id="t_ann_cost"></td></tr>
+        <tr><td>14. Total Annual Sales / Service Income</td><td id="t_ann_inc"></td></tr>
+        <tr><td>15. Rate of Interest on Bank Loan</td><td id="t_rate"></td></tr>
+        <tr><td>16. Net Profit (Per Annum)</td><td id="t_net_prof"></td></tr>
+        <tr><td>17. Average DSCR</td><td id="t_dscr"></td></tr>
+      </table>
+    </div>
+    <div class="page-footer">PAGE - 2</div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page">
+    <div class="page-content">
+      <h2>A. FIXED CAPITAL, WORKING CAPITAL & MEANS OF FINANCE</h2>
+      <table>
+        <thead>
+          <tr><th>Sl. No.</th><th>Particulars</th><th class="num">Amount (Rs.)</th></tr>
+        </thead>
+        <tbody id="secA_tbody">
+          <tr><td>1</td><td>Land &amp; Building / Shop Premises</td><td class="num" id="b_land">Own</td></tr>
+          <tr><td>2</td><td><b>Fixed Assets / Machinery / Stock / Items:</b></td><td></td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="bold-row"><td></td><td>TOTAL FIXED CAPITAL</td><td class="num" id="b_fixed"></td></tr>
+        </tfoot>
+      </table>
+
+      <h3 style="text-align:left; margin-top:20px;">B. TOTAL PROJECT COST</h3>
+      <table>
+        <tr><td>a) Fixed Capital</td><td class="num" id="b_fixed2"></td></tr>
+        <tr><td id="b_work_lbl">b) Working Capital</td><td class="num" id="b_work"></td></tr>
+        <tr class="bold-row"><td>TOTAL PROJECT COST</td><td class="num" id="b_total"></td></tr>
+      </table>
+
+      <h3 style="text-align:left; margin-top:20px;">C. MEANS OF FINANCE</h3>
+      <table>
+        <tr><td id="b_loan_lbl">a) Bank Loan</td><td class="num" id="b_loan"></td></tr>
+        <tr><td id="b_margin_lbl">b) Promoter's Margin Money</td><td class="num" id="b_margin"></td></tr>
+        <tr class="bold-row"><td>TOTAL MEANS OF FINANCE</td><td class="num" id="b_total2"></td></tr>
+      </table>
+    </div>
+    <div class="page-footer">PAGE - 3</div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page">
+    <div class="page-content">
+      <h2>D. COST OF OPERATION & E. PROFITABILITY STATEMENT</h2>
+      <h3 style="text-align:left; margin-top:14px;">D. COST OF PRODUCTION / SERVICE (MONTHLY & ANNUAL)</h3>
+      <table>
+        <tr><th>Particulars</th><th class="num">Monthly (Rs.)</th><th class="num">Annual (Rs.)</th></tr>
+        <tr id="row_opex"><td id="pr_opex_lbl">a) Raw Material / Stock Purchase / Fuel / Maintenance</td><td class="num" id="pr_m_opex"></td><td class="num" id="pr_a_opex"></td></tr>
+        <tr id="row_wages"><td>b) Staff Salary, Wages & Shop Rent</td><td class="num" id="pr_m_wages"></td><td class="num" id="pr_a_wages"></td></tr>
+        <tr><td id="pr_int_lbl">c) Interest on Bank Loan @ 11% P.A.</td><td class="num" id="pr_m_int"></td><td class="num" id="pr_a_int"></td></tr>
+        <tr><td id="pr_dep_lbl">d) Depreciation on Fixed Assets @ 10% P.A.</td><td class="num" id="pr_m_dep"></td><td class="num" id="pr_a_dep"></td></tr>
+        <tr class="bold-row"><td>TOTAL COST OF OPERATION / SERVICE</td><td class="num" id="pr_m_cost"></td><td class="num" id="pr_a_cost"></td></tr>
+      </table>
+
+      <h3 style="text-align:left; margin-top:20px;">E. ESTIMATED REALIZATION & PROFITABILITY</h3>
+      <table>
+        <tr><th>Particulars</th><th class="num">Monthly (Rs.)</th><th class="num">Annual (Rs.)</th></tr>
+        <tr><td>a) Estimated Gross Income / Sales Realization</td><td class="num" id="pr_m_inc"></td><td class="num" id="pr_a_inc"></td></tr>
+        <tr><td>b) Less: Total Cost of Operation / Service</td><td class="num" id="pr_m_cost2"></td><td class="num" id="pr_a_cost2"></td></tr>
+        <tr class="bold-row"><td>GROSS PROFIT</td><td class="num" id="pr_m_gross"></td><td class="num" id="pr_a_gross"></td></tr>
+        <tr><td id="pr_prin_lbl">c) Less: Bank Principal Repayment (60 Months)</td><td class="num" id="pr_m_prin"></td><td class="num" id="pr_a_prin"></td></tr>
+        <tr class="bold-row"><td>NET SURPLUS / PROFIT</td><td class="num" id="pr_m_net"></td><td class="num" id="pr_a_net"></td></tr>
+      </table>
+    </div>
+    <div class="page-footer">PAGE - 4</div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="page">
+    <div class="page-content">
+      <h2 id="sched_title">REPAYMENT SCHEDULE ON LOAN</h2>
+      <table id="sched">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th class="num">Loan Outstanding (Beginning)</th>
+            <th class="num">Repayment During Year</th>
+            <th class="num">Loan Outstanding (End)</th>
+            <th class="num">Interest</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div style="margin-top:20px; padding:12px; border:1px solid #1e293b; background:#f8fafc;">
+        <p style="margin:0 0 6px;"><b>Average DSCR</b> = Total Sales / Service Realization &divide; Total Cost of Operation</p>
+        <p style="margin:0; font-size:14.5px;">= <span id="dscr_formula"></span> = <b id="p_dscr"></b></p>
+      </div>
+
+      <div style="margin-top:45px; text-align:right;">
+        <p style="margin-bottom:4px;"><b>Submitted by :-</b></p>
+        <p id="p_sign" style="font-size:15px; font-weight:bold;"></p>
+      </div>
+    </div>
+    <div class="page-footer">PAGE - 5</div>
+  </div>
+</div>
+
+<script>
+
+const PROJECT_SUGGESTIONS = [
+  "Agriculture & Commercial Vegetable Cultivation Unit",
+  "Modern Paddy, Maize & Cash Crop Farming Unit",
+  "Horticulture, Rubber & Areca Nut Plantation Unit",
+  "Polyhouse / Nursery & Mushroom Cultivation Unit",
+  "Bhusimal Shop / Grocery & Provision Store",
+  "Bhusimal & Daily Needs Retail Shop",
+  "Hardware & Building Materials Shop",
+  "Electrical & Electronics Store",
+  "Hardware & Electrical Composite Store",
+  "Sanitary, Plumbing & Hardware Mart",
+  "Electrical Wiring, Switchgear & Lighting Shop",
+  "Fisheries / Fish Farming Unit",
+  "Poultry & Broiler Farming Unit",
+  "Duckery / Duck Farming Unit",
+  "Goat Farming (Goatery) Unit",
+  "Cattle / Dairy Farming Unit",
+  "Piggery Farming Unit",
+  "EV Auto (Battery Operated Auto)",
+  "Grocery / Retail Shop",
+  "Rubber Scrap Machine",
+  "Bakery & Confectionery Unit",
+  "Rice & Flour Mill",
+  "DTP, Xerox & Digital Service Centre"
+];
+
+function _escProjText(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderProjDropdown(open) {
+  if (open === undefined) open = true;
+  var menu = document.getElementById("projDropdownMenu");
+  var input = document.getElementById("proj");
+  if (!menu || !input) return;
+  var q = (input.value || "").trim().toLowerCase();
+  var matches = q
+    ? PROJECT_SUGGESTIONS.filter(function(item) { return item.toLowerCase().indexOf(q) !== -1; })
+    : PROJECT_SUGGESTIONS;
+  var listToShow = matches.length ? matches : PROJECT_SUGGESTIONS;
+
+  var rowsHtml = "";
+  for (var i = 0; i < listToShow.length; i++) {
+    var item = listToShow[i];
+    var jsEsc = item.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    rowsHtml += '<div onclick="selectProjSuggestion(\'' + jsEsc + '\')" style="padding:7px 10px; font-size:12px; color:#0f172a; cursor:pointer; border-bottom:1px solid #e2e8f0; background:#ffffff;">' + _escProjText(item) + '</div>';
+  }
+  menu.innerHTML = rowsHtml;
+  if (open) {
+    menu.style.display = "block";
+  }
+}
+
+function toggleProjDropdown(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  var menu = document.getElementById("projDropdownMenu");
+  if (!menu) return;
+  if (menu.style.display === "block") {
+    menu.style.display = "none";
+  } else {
+    renderProjDropdown(true);
+  }
+}
+
+function selectProjSuggestion(val) {
+  var input = document.getElementById("proj");
+  var menu = document.getElementById("projDropdownMenu");
+  if (input) input.value = val;
+  if (menu) menu.style.display = "none";
+  syncProj(val, true);
+}
+
+document.addEventListener("click", function(ev) {
+  var wrap = document.getElementById("projPickerWrap");
+  var menu = document.getElementById("projDropdownMenu");
+  if (menu && wrap && !wrap.contains(ev.target)) {
+    menu.style.display = "none";
+  }
+});
+
+const fmt = n => "Rs. " + Math.round(n).toLocaleString("en-IN") + "/-";
+const numFmt = n => Math.round(n).toLocaleString("en-IN");
+
+const SCHEMES = {
+  SWAVALAMBAN: {
+    fullName: "Under Swavalamban / MSME Scheme",
+    info: "Swavalamban Preset: 95% Bank Loan, 5% Promoter Margin. Ideal for transport, service & micro units.",
+    sector: "Service / Transport",
+    proj: "Battery Operated Auto (Bajaj Wego P7012)",
+    lbl1: "Vehicle / Machinery Cost (Rs.)",
+    lbl2: "Insurance & Other Papers (Rs.)",
+    lblWorkCap: "Working Capital (Rs.)",
+    lblOpEx: "Monthly Fuel / Maintenance Exp (Rs.)",
+    item1: 399500,
+    item2: 14500,
+    workCap: 0,
+    marginPct: 5,
+    rate: 11,
+    mIncome: 35000,
+    mOpEx: 0,
+    mWages: 0
+  },
+  GROCERY: {
+    fullName: "Under MSME / Retail Trade Finance Scheme (Grocery Shop / Store)",
+    info: "Grocery Shop / Store Preset: Includes Furniture/Racks, Deep Freezer/Weighing Scale & Opening Stock (Working Capital).",
+    sector: "Trading / Retail",
+    proj: "Grocery & Provision Retail Store",
+    lbl1: "Shop Racks, Counter & Furniture (Rs.)",
+    lbl2: "Deep Freezer, Weighing Scale & Setup (Rs.)",
+    lblWorkCap: "Opening Grocery Stock / Working Capital (Rs.)",
+    lblOpEx: "Monthly Grocery Stock Purchase (Rs.)",
+    item1: 85000,
+    item2: 45000,
+    workCap: 220000,
+    marginPct: 10,
+    rate: 10.5,
+    mIncome: 75000,
+    mOpEx: 48000,
+    mWages: 5000
+  },
+  PMEGP: {
+    fullName: "Under Prime Minister's Employment Generation Programme (PMEGP)",
+    info: "PMEGP Preset: 5% Promoter Margin (SC/ST/Women/Rural) or 10% (General). Bank Term Loan + Working Capital.",
+    sector: "Manufacturing",
+    proj: "Mini Rice & Flour Mill Unit",
+    lbl1: "Plant & Machinery Cost (Rs.)",
+    lbl2: "Installation, Electrification & Tools (Rs.)",
+    lblWorkCap: "Working Capital (Rs.)",
+    lblOpEx: "Monthly Raw Material / Power Exp (Rs.)",
+    item1: 350000,
+    item2: 50000,
+    workCap: 100000,
+    marginPct: 5,
+    rate: 11.5,
+    mIncome: 65000,
+    mOpEx: 32000,
+    mWages: 8000
+  },
+  MUDRA: {
+    fullName: "Under Pradhan Mantri Mudra Yojana (PMMY)",
+    info: "Mudra Preset: Auto-classifies Shishu (up to Rs.50k), Kishore (Rs.50k-5L), or Tarun (Rs.5L-10L). Collateral-free.",
+    sector: "Trading / Retail",
+    proj: "Retail & Commercial Enterprise",
+    lbl1: "Furniture, Racks & Equipment (Rs.)",
+    lbl2: "Billing, Freezer & Setup Cost (Rs.)",
+    lblWorkCap: "Working Capital / Stock (Rs.)",
+    lblOpEx: "Monthly Goods Purchase / Op. Exp (Rs.)",
+    item1: 80000,
+    item2: 40000,
+    workCap: 180000,
+    marginPct: 10,
+    rate: 10.5,
+    mIncome: 55000,
+    mOpEx: 30000,
+    mWages: 5000
+  },
+  PMFME: {
+    fullName: "Under PM Formalisation of Micro Food Processing Enterprises (PMFME)",
+    info: "PMFME Preset: 10% Promoter Contribution & 90% Bank Finance for Food Processing & Bakery Micro Units.",
+    sector: "Food Processing",
+    proj: "Bakery & Confectionery Processing Unit",
+    lbl1: "Bakery Oven, Mixer & Machinery (Rs.)",
+    lbl2: "Packaging & FSSAI Setup Cost (Rs.)",
+    lblWorkCap: "Working Capital (Rs.)",
+    lblOpEx: "Monthly Raw Material & Packaging Exp (Rs.)",
+    item1: 420000,
+    item2: 60000,
+    workCap: 120000,
+    marginPct: 10,
+    rate: 11,
+    mIncome: 80000,
+    mOpEx: 40000,
+    mWages: 12000
+  },
+  STANDUP: {
+    fullName: "Under Stand-Up India Scheme (Greenfield Enterprise)",
+    info: "Stand-Up India Preset: Composite loan Rs. 10 Lakh to Rs. 1 Crore for SC/ST/Women entrepreneurs (15% Margin).",
+    sector: "Service / Transport",
+    proj: "Commercial Passenger / Goods Transport Unit",
+    lbl1: "Commercial Vehicle / Equipment Cost (Rs.)",
+    lbl2: "Permit, Insurance & Registration (Rs.)",
+    lblWorkCap: "Working Capital (Rs.)",
+    lblOpEx: "Monthly Fuel & Maintenance Exp (Rs.)",
+    item1: 950000,
+    item2: 50000,
+    workCap: 100000,
+    marginPct: 15,
+    rate: 10.75,
+    mIncome: 95000,
+    mOpEx: 35000,
+    mWages: 15000
+  },
+  GENERAL: {
+    fullName: "Under MSME Bank Term Loan & Working Capital Scheme",
+    info: "General MSME Preset: Standard 20% Promoter Margin and 80% Bank Finance for any business.",
+    sector: "Service / Transport",
+    proj: "DTP, Xerox & Digital Service Centre",
+    lbl1: "Computers, Printer & Xerox Machine (Rs.)",
+    lbl2: "Inverter, Furniture & Interior (Rs.)",
+    lblWorkCap: "Working Capital (Rs.)",
+    lblOpEx: "Monthly Paper, Toner & Power Exp (Rs.)",
+    item1: 220000,
+    item2: 50000,
+    workCap: 30000,
+    marginPct: 20,
+    rate: 11.5,
+    mIncome: 45000,
+    mOpEx: 12000,
+    mWages: 6000
+  }
+};
+
+function applySchemeDefaults() {
+  const key = document.getElementById("scheme").value;
+  const s = SCHEMES[key];
+  document.getElementById("schemeInfo").innerText = s.info;
+  document.getElementById("sector").value = s.sector;
+  document.getElementById("lblItem1").innerText = s.lbl1;
+  document.getElementById("lblItem2").innerText = s.lbl2;
+  document.getElementById("lblWorkCap").innerText = s.lblWorkCap;
+  document.getElementById("lblOpEx").innerText = s.lblOpEx;
+  document.getElementById("item1Cost").value = s.item1;
+  document.getElementById("item2Cost").value = s.item2;
+  document.getElementById("workCap").value = s.workCap;
+  document.getElementById("marginPct").value = s.marginPct;
+  document.getElementById("rate").value = s.rate;
+  document.getElementById("mIncome").value = s.mIncome;
+  document.getElementById("mOpEx").value = s.mOpEx;
+  document.getElementById("mWages").value = s.mWages;
+  subItems = [];
+  renderSubItemsUI();
+  calc();
+}
+
+function getOrdinal(n) {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]) + " Year";
+}
+
+function triggerPrintOrPdf() {
+  try {
+    if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
+      var titleVal = (document.getElementById("proj")?.value || "MSME_Project_Report").trim();
+      window.AppInventor.setWebViewString("PRINT_PDF:" + titleVal);
+    }
+  } catch (e) {}
+  try {
+    window.print();
+  } catch (err) {}
+}
+
+const SMART_PROJECT_RULES = [
+  {
+    keywords: ["fish", "fishery", "fisheries", "pond", "pisciculture", "মাছ"],
+    sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
+    presetCat: "AGRI_FISH",
+    mIncome: 45000, mOpEx: 14000, mWages: 4000,
+    items: [
+      { name: "Fish Fingerlings / Spawn Stock", amount: 65000 },
+      { name: "Pond Preparation, Netting & Liming", amount: 45000 },
+      { name: "Floating Fish Feed Stock", amount: 55000 },
+      { name: "Water Pump / Aerator & Accessories", amount: 35000 },
+      { name: "Medicines, Minerals & Supplements", amount: 12000 }
+    ]
+  },
+  {
+    keywords: ["poultry", "broiler", "chicken", "hen", "layer", "মুরগি"],
+    sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
+    presetCat: "AGRI_FISH",
+    mIncome: 48000, mOpEx: 18000, mWages: 4000,
+    items: [
+      { name: "Poultry / Broiler Day-Old Chicks Stock", amount: 55000 },
+      { name: "Poultry Shed Construction & Wire Mesh", amount: 85000 },
+      { name: "Starter & Finisher Poultry Feed", amount: 65000 },
+      { name: "Feeders, Drinkers & Brooder Lights", amount: 22000 },
+      { name: "Vaccines, Medicines & Disinfectants", amount: 13000 }
+    ]
+  },
+  {
+    keywords: ["duck", "duckery", "হাঁস"],
+    sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
+    presetCat: "AGRI_FISH",
+    mIncome: 42000, mOpEx: 14000, mWages: 3500,
+    items: [
+      { name: "Khaki Campbell / Ducklings Stock", amount: 48000 },
+      { name: "Duck Shed & Water Tank / Enclosure", amount: 60000 },
+      { name: "Duck Feed & Grain Stock", amount: 45000 },
+      { name: "Feeders, Drinkers & Fencing Net", amount: 18000 },
+      { name: "Vaccines & Veterinary Medicines", amount: 10000 }
+    ]
+  },
+  {
+    keywords: ["goat", "goatery", "ছাগল"],
+    sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
+    presetCat: "AGRI_FISH",
+    mIncome: 46000, mOpEx: 12000, mWages: 4000,
+    items: [
+      { name: "Improved Breed Goats (Black Bengal / Boer)", amount: 110000 },
+      { name: "Raised Wooden / Bamboo Goat Shed", amount: 65000 },
+      { name: "Concentrate Goat Feed & Mineral Mixture", amount: 35000 },
+      { name: "Fodder Cultivation & Chaff Cutter", amount: 22000 },
+      { name: "Deworming, Vaccines & Medicines", amount: 12000 }
+    ]
+  },
+  {
+    keywords: ["cattle", "dairy", "cow", "milk", "গরু", "দুগ্ধ"],
+    sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
+    presetCat: "AGRI_FISH",
+    mIncome: 58000, mOpEx: 20000, mWages: 5000,
+    items: [
+      { name: "High-Yield Milch Cows (Crossbred)", amount: 160000 },
+      { name: "Cattle Shed, Manger & Flooring Setup", amount: 75000 },
+      { name: "Balanced Cattle Feed & Oil Cake", amount: 45000 },
+      { name: "Milk Cans, Chaff Cutter & Water Trough", amount: 25000 },
+      { name: "Veterinary Care, Vaccines & Supplements", amount: 15000 }
+    ]
+  },
+  {
+    keywords: ["pig", "piggery", "শূকর"],
+    sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
+    presetCat: "AGRI_FISH",
+    mIncome: 50000, mOpEx: 16000, mWages: 4000,
+    items: [
+      { name: "Improved Breed Piglets Stock", amount: 75000 },
+      { name: "Piggery Sty / Concrete Shed Construction", amount: 80000 },
+      { name: "Balanced Pig Feed & Supplements", amount: 50000 },
+      { name: "Water Pipe, Drinkers & Cleaning Tools", amount: 18000 },
+      { name: "Vaccines & Veterinary Medicines", amount: 12000 }
+    ]
+  },
+  {
+    keywords: ["agriculture", "vegetable", "paddy", "maize", "crop", "horticulture", "rubber plantation", "areca", "polyhouse", "nursery", "mushroom", "কৃষি", "চাষ"],
+    sector: "Agriculture & Crop Cultivation (Paddy, Vegetables, Plantation, Polyhouse)",
+    presetCat: "AGRICULTURE",
+    mIncome: 52000, mOpEx: 14000, mWages: 5000,
+    items: null
+  },
+  {
+    keywords: ["bhusimal", "grocery", "provision", "kirana", "ration", "daily needs", "general store", "মুদি"],
+    sector: "Bhusimal / Grocery & Provision Store",
+    presetCat: "BHUSIMAL",
+    mIncome: 75000, mOpEx: 46000, mWages: 5000,
+    items: null
+  },
+  {
+    keywords: ["hardware & electrical", "hardware and electrical", "composite"],
+    sector: "Hardware & Electrical Store",
+    presetCat: "HW_ELEC_COMBO",
+    mIncome: 85000, mOpEx: 52000, mWages: 6000,
+    items: null
+  },
+  {
+    keywords: ["hardware", "building material", "cement", "tmt", "sanitary", "plumbing", "হার্ডওয়্যার"],
+    sector: "Hardware & Building Materials",
+    presetCat: "HARDWARE",
+    mIncome: 90000, mOpEx: 56000, mWages: 6500,
+    items: null
+  },
+  {
+    keywords: ["electrical", "electronic", "wiring", "switchgear", "lighting", "inverter", "ইলেকট্রিক্যাল"],
+    sector: "Electrical & Electronics",
+    presetCat: "ELECTRICAL",
+    mIncome: 82000, mOpEx: 48000, mWages: 6000,
+    items: null
+  },
+  {
+    keywords: ["ev auto", "e-rickshaw", "e rickshaw", "battery auto", "auto", "toto", "transport", "vehicle", "taxi", "car", "bolero", "pickup", "অটো", "টোটো"],
+    sector: "Service / Transport",
+    presetCat: "TRANSPORT",
+    mIncome: 36000, mOpEx: 4500, mWages: 0,
+    items: null
+  },
+  {
+    keywords: ["rubber scrap", "scrap machine", "crepe", "rubber sheet", "manufacturing", "mill", "রাবার"],
+    sector: "Manufacturing",
+    presetCat: "MANUFACTURING",
+    mIncome: 68000, mOpEx: 28000, mWages: 8000,
+    items: null
+  },
+  {
+    keywords: ["bakery", "confectionery", "food", "sweet", "hotel", "restaurant", "fast food", "catering", "rice mill", "flour mill", "বেকারি"],
+    sector: "Food Processing",
+    presetCat: "FOOD",
+    mIncome: 72000, mOpEx: 34000, mWages: 9000,
+    items: null
+  },
+  {
+    keywords: ["cloth", "garment", "readymade", "jeans", "shirt", "saree", "textile", "retail", "shop", "store", "বস্ত্র", "দোকান"],
+    sector: "Trading / Retail",
+    presetCat: "TRADING",
+    mIncome: 65000, mOpEx: 36000, mWages: 5000,
+    items: null
+  },
+  {
+    keywords: ["dtp", "xerox", "computer", "csc", "digital", "cyber", "printing", "studio", "salon", "parlour", "tailoring", "service"],
+    sector: "Service / Transport",
+    presetCat: "TRANSPORT",
+    mIncome: 45000, mOpEx: 11000, mWages: 5000,
+    items: [
+      { name: "Computers, Laptop & Software Setup", amount: 110000 },
+      { name: "Heavy Duty Xerox & Colour Printer", amount: 95000 },
+      { name: "Lamination, Spiral Binding & Cutter", amount: 22000 },
+      { name: "Online UPS, Inverter & Battery Backup", amount: 38000 },
+      { name: "Counter, Chairs & Interior Setup", amount: 35000 }
+    ]
+  }
+];
+
+let lastAutoMatchedKey = "";
+
+function autoGenerateFromProjectText(val, forceApply = false) {
+  const autoChk = document.getElementById("autoGenerateFromProj");
+  const statusEl = document.getElementById("projAutoStatus");
+  const text = (val || "").trim().toLowerCase();
+
+  if (!text) {
+    lastAutoMatchedKey = "";
+    if (statusEl) statusEl.style.display = "none";
+    return false;
+  }
+  if (!forceApply && autoChk && !autoChk.checked) {
+    return false;
+  }
+
+  let matched = null;
+  for (let i = 0; i < SMART_PROJECT_RULES.length; i++) {
+    const rule = SMART_PROJECT_RULES[i];
+    if (rule.keywords.some(kw => text.includes(kw))) {
+      matched = rule;
+      break;
+    }
+  }
+
+  if (!matched) {
+    if (statusEl) {
+      statusEl.style.display = "block";
+      statusEl.innerHTML = `Custom project name — select Sector below or add items manually.`;
+    }
+    return false;
+  }
+
+  const ruleKey = matched.presetCat + ":" + matched.keywords[0];
+  if (!forceApply && ruleKey === lastAutoMatchedKey && subItems.length > 0) {
+    return true;
+  }
+  lastAutoMatchedKey = ruleKey;
+
+  const sectorEl = document.getElementById("sector");
+  const presetEl = document.getElementById("sectorPresetCat");
+  if (sectorEl) sectorEl.value = matched.sector;
+  if (presetEl) presetEl.value = matched.presetCat;
+  renderSectorPresets();
+
+  const chosenItems = matched.items || SECTOR_ITEM_PRESETS[matched.presetCat] || [];
+  document.getElementById("item2Cost").value = 0;
+  document.getElementById("workCap").value = 0;
+  subItems = chosenItems.map(x => ({ name: x.name, amount: x.amount }));
+
+  document.getElementById("mIncome").value = matched.mIncome;
+  document.getElementById("mOpEx").value = matched.mOpEx;
+  document.getElementById("mWages").value = matched.mWages;
+
+  renderSubItemsUI();
+
+  if (statusEl) {
+    statusEl.style.display = "block";
+    statusEl.innerHTML = `Auto-generated <b>${subItems.length} items</b> &amp; financials for <b>${escapeHtml(matched.sector)}</b>.`;
+  }
+  return true;
+}
+
+function syncProj(val, forceApply = false) {
+  autoGenerateFromProjectText(val, forceApply);
+  calc();
+}
+function syncProjFromCover(val) {
+  const cleanVal = val.replace(/\n/g, " ");
+  document.getElementById("proj").value = cleanVal;
+  autoGenerateFromProjectText(cleanVal, false);
+  calc();
+}
+
+
+const SECTOR_ITEM_PRESETS = {
+  TRANSPORT: [
+    { name: "Vehicle / Machinery Cost", amount: 399500 },
+    { name: "Insurance & Other Papers", amount: 14500 },
+    { name: "Registration Charges", amount: 6500 },
+    { name: "Battery & Charger Set", amount: 45000 },
+    { name: "GPS & Digital Meter", amount: 6500 },
+    { name: "Accessories", amount: 8500 }
+  ],
+  HARDWARE: [
+    { name: "Cement Stock (OPC / PPC Bags)", amount: 95000 },
+    { name: "TMT Steel Bars & Binding Wire", amount: 110000 },
+    { name: "Bricks, Sand & Stone Aggregates", amount: 65000 },
+    { name: "PVC / GI Pipes & Plumbing Fittings", amount: 55000 },
+    { name: "Door Locks, Hinges, Bolts & Handles", amount: 42000 },
+    { name: "Nails, Screws, Fasteners & Hand Tools", amount: 35000 },
+    { name: "Heavy Duty Racks, Counter & Weighing Scale", amount: 48000 }
+  ],
+  ELECTRICAL: [
+    { name: "Copper Electrical Wires & Armoured Cables", amount: 90000 },
+    { name: "Modular Switches, Sockets & Cover Plates", amount: 52000 },
+    { name: "MCB, MCCB, RCCB & Distribution Boards", amount: 48000 },
+    { name: "LED Bulbs, Tube Lights, Panels & Floodlights", amount: 55000 },
+    { name: "Ceiling Fans, Exhaust Fans & Pedestal Fans", amount: 46000 },
+    { name: "Inverters, Batteries, Stabilizers & Extension Boards", amount: 62000 },
+    { name: "Electrical Tester, Multimeter, Pliers & Display Racks", amount: 34000 }
+  ],
+  HW_ELEC_COMBO: [
+    { name: "Cement & TMT Steel / Structural Items", amount: 120000 },
+    { name: "PVC / UPVC Pipes & Sanitary Fittings", amount: 55000 },
+    { name: "Locks, Hinges, Screws & Hardware Tools", amount: 45000 },
+    { name: "Electrical Wires, Switches, MCB & DB Box", amount: 75000 },
+    { name: "LED Lights, Fans & Inverter / Stabilizer", amount: 65000 },
+    { name: "Display Racks, Counters & Shop Setup", amount: 40000 }
+  ],
+  BHUSIMAL: [
+    { name: "Rice, Atta, Maida & Suji Stock", amount: 75000 },
+    { name: "Dal (Masoor, Moong, Arhar, Chana) & Pulses", amount: 48000 },
+    { name: "Mustard Oil, Refined Oil & Ghee Stock", amount: 55000 },
+    { name: "Sugar, Salt, Tea Leaves & Spices (Masala)", amount: 42000 },
+    { name: "Soap, Detergent, Shampoo & Daily Toiletries", amount: 35000 },
+    { name: "Biscuits, Snacks, Noodles & Packaged Foods", amount: 30000 },
+    { name: "Shop Racks, Storage Drums, Counter & Digital Scale", amount: 45000 }
+  ],
+  AGRICULTURE: [
+    { name: "Power Tiller / Mini Tractor & Ploughing Implements", amount: 145000 },
+    { name: "Solar / Electric Irrigation Water Pump & Pipes", amount: 55000 },
+    { name: "High-Yield Seeds, Saplings & Planting Materials", amount: 32000 },
+    { name: "Organic Manure, Vermicompost & Bio-Fertilizers", amount: 38000 },
+    { name: "Battery Sprayer, Brush Cutter & Farming Tools", amount: 28000 },
+    { name: "Land Preparation, Fencing & Polyhouse / Shade Net", amount: 65000 },
+    { name: "Harvesting Crates, Tarpaulin & Storage Setup", amount: 22000 }
+  ],
+  MANUFACTURING: [
+    { name: "Rubber Scrap Machine Cost", amount: 240000 },
+    { name: "Electric Motor & Control Panel", amount: 38000 },
+    { name: "Cutting & Grinding Attachment", amount: 45000 },
+    { name: "Welding & Fabrication Set", amount: 24000 },
+    { name: "Installation, Tools & Wiring", amount: 18000 }
+  ],
+  TRADING: [
+    { name: "Jeans Stock", amount: 85000 },
+    { name: "Shirt Stock", amount: 65000 },
+    { name: "T-Shirt Stock", amount: 55000 },
+    { name: "Trouser Stock", amount: 50000 },
+    { name: "Pant Stock", amount: 45000 },
+    { name: "Display Racks & Shop Setup", amount: 35000 }
+  ],
+  FOOD: [
+    { name: "Bakery Oven / Processing Machine", amount: 210000 },
+    { name: "Dough Mixer / Flour Pulverizer", amount: 75000 },
+    { name: "Sealing & Weighing Equipment", amount: 28000 },
+    { name: "Raw Material & Packaging Stock", amount: 45000 },
+    { name: "Utensils, Trays & Setup", amount: 22000 }
+  ],
+  AGRI_FISH: [
+    { name: "Fish Fingerlings & Pond Setup", amount: 75000 },
+    { name: "Poultry / Broiler Chicks Stock", amount: 45000 },
+    { name: "Duckery (Ducklings & Water Shed)", amount: 40000 },
+    { name: "Goat Farming (Goats & Shed)", amount: 85000 },
+    { name: "Cattle / Dairy (Cows & Shed)", amount: 140000 },
+    { name: "Piggery (Piglets & Sty)", amount: 65000 },
+    { name: "Feed (Fish / Poultry / Cattle / Goat Feed)", amount: 50000 },
+    { name: "Medicines, Vaccines & Supplements", amount: 12000 }
+  ]
+};
+
+function renderSectorPresets() {
+  const cat = document.getElementById("sectorPresetCat").value;
+  const wrap = document.getElementById("sectorPresetButtons");
+  if (!wrap) return;
+  const items = SECTOR_ITEM_PRESETS[cat] || [];
+  wrap.innerHTML = items.map(obj => {
+    const safeName = obj.name.replace(/'/g, "\\'");
+    return `<button type="button" onclick="quickAddItem('${safeName}', ${obj.amount})" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:3px; padding:2.5px 6.5px; font-size:10.5px; cursor:pointer;">+ ${obj.name} (Rs.${obj.amount.toLocaleString("en-IN")})</button>`;
+  }).join("");
+}
+
+function loadSectorBundle() {
+  const cat = document.getElementById("sectorPresetCat").value;
+  const items = SECTOR_ITEM_PRESETS[cat] || [];
+  if (!items.length) return;
+  document.getElementById("item2Cost").value = 0;
+  subItems = items.map(x => ({ name: x.name, amount: x.amount }));
+  renderSubItemsUI();
+  calc();
+}
+
+let subItems = [];
+
+function syncSubItemsSummary() {
+  const item1Input = document.getElementById("item1Cost");
+  const item2Input = document.getElementById("item2Cost");
+  const hint = document.getElementById("subItemsHint");
+  if (subItems.length > 0) {
+    item1Input.readOnly = true;
+    item1Input.style.background = "#f1f5f9";
+    item2Input.readOnly = true;
+    item2Input.style.background = "#f1f5f9";
+    item2Input.value = 0;
+    const totalSub = subItems.reduce((acc, it) => acc + (+it.amount || 0), 0);
+    item1Input.value = totalSub;
+    hint.innerHTML = `<b>${subItems.length} item(s) active (a, b, c...)</b> — Total Fixed Capital: <b>${fmt(totalSub)}</b>. Type or use &uarr;&darr; arrows smoothly.`;
+  } else {
+    item1Input.readOnly = false;
+    item1Input.style.background = "#ffffff";
+    item2Input.readOnly = false;
+    item2Input.style.background = "#ffffff";
+    hint.innerText = "Click Load Sector Set, click any item button, or add your own custom rows (a, b, c, d, e...).";
+  }
+}
+
+function renderSubItemsUI() {
+  const wrap = document.getElementById("subItemsList");
+  wrap.innerHTML = "";
+  syncSubItemsSummary();
+
+  subItems.forEach((it, idx) => {
+    const letter = String.fromCharCode(97 + idx) + ")";
+    const row = document.createElement("div");
+    row.style.cssText = "display:grid; grid-template-columns: 22px 1.35fr 1fr auto; gap:5px; align-items:center;";
+    row.innerHTML = `
+      <span style="font-size:11.5px; font-weight:700; color:#1e3a8a;">${letter}</span>
+      <input type="text" value="${(it.name || "").replace(/"/g, '&quot;')}" placeholder="Item name" oninput="updateSubItem(${idx}, 'name', this.value)" style="padding:5px 7px; font-size:12px;">
+      <input type="number" step="100" min="0" value="${it.amount === "" ? "" : it.amount}" placeholder="Amount (Rs.)" oninput="updateSubItem(${idx}, 'amount', this.value)" style="padding:5px 7px; font-size:12px;">
+      <button type="button" onclick="removeSubItem(${idx})" title="Remove" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:4px; padding:5px 8px; font-size:12px; font-weight:700; cursor:pointer;">&times;</button>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function addFromQuickInputs() {
+  const nameEl = document.getElementById("newItemName");
+  const amtEl = document.getElementById("newItemAmt");
+  const n = (nameEl.value || "").trim();
+  const a = amtEl.value === "" ? 0 : (+amtEl.value || 0);
+  if (!n && !a) {
+    addSubItem("", 0);
+    return;
+  }
+  addSubItem(n, a);
+  nameEl.value = "";
+  amtEl.value = "";
+  nameEl.focus();
+}
+
+function addSubItem(name = "", amount = 0) {
+  if (subItems.length === 0) {
+    document.getElementById("item1Cost").value = 0;
+    document.getElementById("item2Cost").value = 0;
+  }
+  subItems.push({ name, amount });
+  renderSubItemsUI();
+  calc();
+}
+
+function quickAddItem(name, amount = 15000) {
+  addSubItem(name, amount);
+}
+
+function clearAllSubItems() {
+  subItems = [];
+  document.getElementById("item1Cost").value = 0;
+  document.getElementById("item2Cost").value = 0;
+  renderSubItemsUI();
+  calc();
+}
+
+function updateSubItem(idx, field, val) {
+  if (!subItems[idx]) return;
+  if (field === "amount") {
+    subItems[idx].amount = val === "" ? 0 : (+val || 0);
+  } else {
+    subItems[idx].name = val;
+  }
+  // Update totals WITHOUT rebuilding DOM inputs so typing and up/down arrows never lose focus!
+  syncSubItemsSummary();
+  calc();
+}
+
+function removeSubItem(idx) {
+  subItems.splice(idx, 1);
+  if (subItems.length === 0) {
+    document.getElementById("item1Cost").value = 0;
+    document.getElementById("item2Cost").value = 0;
+  }
+  renderSubItemsUI();
+  calc();
+}
+
+function onSectorChange() {
+  const sec = document.getElementById("sector").value;
+  const presetSel = document.getElementById("sectorPresetCat");
+  if (presetSel) {
+    if (sec.startsWith("Farming")) presetSel.value = "AGRI_FISH";
+    else if (sec.startsWith("Service")) presetSel.value = "TRANSPORT";
+    else if (sec.startsWith("Hardware & Electrical")) presetSel.value = "HW_ELEC_COMBO";
+    else if (sec.startsWith("Hardware")) presetSel.value = "HARDWARE";
+    else if (sec.startsWith("Electrical")) presetSel.value = "ELECTRICAL";
+    else if (sec.startsWith("Bhusimal")) presetSel.value = "BHUSIMAL";
+    else if (sec.startsWith("Agriculture")) presetSel.value = "AGRICULTURE";
+    else if (sec.startsWith("Manufacturing")) presetSel.value = "MANUFACTURING";
+    else if (sec.startsWith("Trading")) presetSel.value = "TRADING";
+    else if (sec.startsWith("Food")) presetSel.value = "FOOD";
+    renderSectorPresets();
+  }
+  calc();
+}
+
+function calc() {
+  const schemeKey = document.getElementById("scheme").value;
+  const schemeObj = SCHEMES[schemeKey];
+  const titlePrefix = (document.getElementById("titlePrefix")?.value || "").trim();
+  const rawName = (document.getElementById("name").value || "").trim();
+  const name = [titlePrefix, rawName].filter(Boolean).join(" ");
+  const cat = document.getElementById("cat").value;
+  const areaType = document.getElementById("areaType").value;
+  const sector = document.getElementById("sector").value;
+  const relType = document.getElementById("relType").value || "S/o";
+  const guardianName = (document.getElementById("guardianName").value || "").trim();
+  const addr = document.getElementById("addr").value || "";
+  const guardianFull = guardianName ? `${relType} ${guardianName}` : "";
+  const bankName = document.getElementById("bankName").value || "";
+  const emp = document.getElementById("emp").value || "Nil";
+  const proj = document.getElementById("proj").value || "";
+
+  const item1Cost = +document.getElementById("item1Cost").value || 0;
+  const item2Cost = +document.getElementById("item2Cost").value || 0;
+  const workCap = +document.getElementById("workCap").value || 0;
+  const land = document.getElementById("land").value || "Own";
+
+  const marginPct = +document.getElementById("marginPct").value || 0;
+  const tenure = parseInt(document.getElementById("tenure").value, 10) || 5;
+  const ratePct = +document.getElementById("rate").value || 0;
+  const depPct = +document.getElementById("depRate").value || 0;
+
+  const mIncome = +document.getElementById("mIncome").value || 0;
+  const mOpEx = +document.getElementById("mOpEx").value || 0;
+  const mWages = +document.getElementById("mWages").value || 0;
+
+  const fixedCap = item1Cost + item2Cost;
+  const totalCost = fixedCap + workCap;
+
+  const marginAmt = totalCost * (marginPct / 100);
+  const loanPct = Math.max(0, 100 - marginPct);
+  const loan = Math.max(0, totalCost - marginAmt);
+
+  let mudraTier = "";
+  if (schemeKey === "MUDRA") {
+    if (loan <= 50000) mudraTier = "Category: SHISHU (Loan up to Rs. 50,000)";
+    else if (loan <= 500000) mudraTier = "Category: KISHORE (Loan Rs. 50,001 to Rs. 5,00,000)";
+    else if (loan <= 1000000) mudraTier = "Category: TARUN (Loan Rs. 5,00,001 to Rs. 10,00,000)";
+    else mudraTier = "Category: TARUN PLUS (Above Rs. 10,00,000)";
+  }
+
+  const rate = ratePct / 100;
+  const depRate = depPct / 100;
+  const totalMonths = tenure * 12;
+
+  const aInt = loan * rate;
+  const mInt = aInt / 12;
+  const aDep = fixedCap * depRate;
+  const mDep = aDep / 12;
+  const aOpEx = mOpEx * 12;
+  const aWages = mWages * 12;
+
+  const mCost = mOpEx + mWages + mInt + mDep;
+  const aCost = aOpEx + aWages + aInt + aDep;
+
+  const aInc = mIncome * 12;
+  const mGross = mIncome - mCost;
+  const aGross = aInc - aCost;
+
+  const aPrin = loan / tenure;
+  const mPrin = aPrin / 12;
+
+  const mNet = mGross - mPrin;
+  const aNet = aGross - aPrin;
+
+  const dscr = aCost > 0 ? (aInc / aCost).toFixed(2) : "0.00";
+  const tenureText = tenure + (tenure === 1 ? " Year (" : " Years (") + totalMonths + " Months)";
+
+  // Page 1 (Decorated Cover Page)
+  const pProjEl = document.getElementById("p_proj");
+  if (document.activeElement !== pProjEl) {
+    pProjEl.innerText = proj;
+  }
+  document.getElementById("p_mudra_cat").innerText = mudraTier;
+  document.getElementById("p_mudra_cat").style.display = mudraTier ? "block" : "none";
+  document.getElementById("c_cost").innerText = fmt(totalCost);
+  document.getElementById("c_loan_lbl").innerText = `Bank Loan (${loanPct.toFixed(1).replace(/\.0$/, '')}%)`;
+  document.getElementById("c_loan").innerText = fmt(loan);
+  document.getElementById("c_margin_lbl").innerText = `Margin (${marginPct}%)`;
+  document.getElementById("c_margin").innerText = fmt(marginAmt);
+  document.getElementById("p_name").innerText = name;
+  document.getElementById("p_rel_lbl").innerText = relType;
+  document.getElementById("p_guardian").innerText = guardianName;
+  document.getElementById("row_guardian").style.display = guardianName ? "" : "none";
+  document.getElementById("p_addr").innerText = addr;
+  document.getElementById("p_cat").innerText = cat;
+  document.getElementById("p_area").innerText = areaType;
+  document.getElementById("c_sector").innerText = sector;
+  document.getElementById("c_tenure").innerText = tenureText;
+  document.getElementById("p_bank").innerText = bankName;
+  document.getElementById("c_sign_name").innerText = name;
+  document.getElementById("p_sign").innerText = name;
+
+  // Page 2
+  document.getElementById("p2_heading").innerText = proj.trim() ? "PROJECT PROFILE: " + proj.trim().toUpperCase() : "PROJECT PROFILE";
+  document.getElementById("t_scheme").innerText = document.getElementById("scheme").options[document.getElementById("scheme").selectedIndex].text;
+  const promoterWithGuard = guardianFull ? `${name} (${guardianFull})` : name;
+  document.getElementById("t_addr").innerText = promoterWithGuard + ", " + addr;
+  document.getElementById("t_cat_area").innerText = cat + " (" + areaType + ")";
+  document.getElementById("t_sector").innerText = sector;
+  document.getElementById("t_cost").innerText = fmt(totalCost);
+  document.getElementById("t_fixed").innerText = fmt(fixedCap);
+  document.getElementById("t_work_lbl").innerText = schemeKey === "GROCERY" ? "8. Working Capital (Grocery Stock)" : "8. Working Capital";
+  document.getElementById("t_work").innerText = fmt(workCap);
+  document.getElementById("t_loan_lbl").innerText = `9. Bank Loan (${loanPct.toFixed(1).replace(/\.0$/, '')}%)`;
+  document.getElementById("t_loan").innerText = fmt(loan);
+  document.getElementById("t_margin_lbl").innerText = `10. Promoter Margin (${marginPct}%)`;
+  document.getElementById("t_margin").innerText = fmt(marginAmt);
+  document.getElementById("t_tenure").innerText = tenureText;
+  document.getElementById("t_emp").innerText = emp;
+  document.getElementById("t_ann_cost").innerText = fmt(aCost);
+  document.getElementById("t_ann_inc").innerText = fmt(aInc);
+  document.getElementById("t_rate").innerText = ratePct + "% P.A.";
+  document.getElementById("t_net_prof").innerText = fmt(aNet);
+  document.getElementById("t_dscr").innerText = dscr;
+
+  // Page 3
+  const secATbody = document.getElementById("secA_tbody");
+  const item1Lbl = document.getElementById("lblItem1").innerText.replace(" (Rs.)", "");
+  const item2Lbl = document.getElementById("lblItem2").innerText.replace(" (Rs.)", "");
+  const letterFor = idx => String.fromCharCode(97 + idx) + ")";
+
+  let assetRows = [];
+  if (subItems.length > 0) {
+    subItems.forEach((it, idx) => {
+      const lbl = (it.name && it.name.trim()) ? it.name.trim() : `Option ${idx + 1}`;
+      assetRows.push({ label: `${letterFor(assetRows.length)} ${lbl}`, amount: +it.amount || 0 });
+    });
+    if (item2Cost > 0) {
+      assetRows.push({ label: `${letterFor(assetRows.length)} ${item2Lbl}`, amount: item2Cost });
+    }
+  } else {
+    assetRows.push({ label: `a) ${item1Lbl}`, amount: item1Cost });
+    assetRows.push({ label: `b) ${item2Lbl}`, amount: item2Cost });
+  }
+
+  secATbody.innerHTML = `
+    <tr><td>1</td><td>Land &amp; Building / Shop Premises</td><td class="num">${land}</td></tr>
+    <tr><td>2</td><td><b>Fixed Assets / Machinery / Stock / Items:</b></td><td></td></tr>
+    ${assetRows.map(r => `<tr><td></td><td>${r.label}</td><td class="num">${fmt(r.amount)}</td></tr>`).join("")}
+  `;
+  document.getElementById("b_fixed").innerText = fmt(fixedCap);
+  document.getElementById("b_fixed2").innerText = fmt(fixedCap);
+  document.getElementById("b_work_lbl").innerText = schemeKey === "GROCERY" ? "b) Working Capital (Opening Grocery Stock)" : "b) Working Capital";
+  document.getElementById("b_work").innerText = fmt(workCap);
+  document.getElementById("b_total").innerText = fmt(totalCost);
+
+  document.getElementById("b_loan_lbl").innerText = `a) Bank Loan (${loanPct.toFixed(1).replace(/\.0$/, '')}%)`;
+  document.getElementById("b_loan").innerText = fmt(loan);
+  document.getElementById("b_margin_lbl").innerText = `b) Promoter's Margin Money (${marginPct}%)`;
+  document.getElementById("b_margin").innerText = fmt(marginAmt);
+  document.getElementById("b_total2").innerText = fmt(totalCost);
+
+  // Page 4
+  document.getElementById("row_opex").style.display = mOpEx > 0 ? "" : "none";
+  document.getElementById("row_wages").style.display = mWages > 0 ? "" : "none";
+  document.getElementById("pr_opex_lbl").innerText = schemeKey === "GROCERY" ? "a) Monthly Grocery Stock Replenishment / Purchase" : "a) Raw Material / Stock Purchase / Fuel / Maintenance";
+  document.getElementById("pr_m_opex").innerText = fmt(mOpEx);
+  document.getElementById("pr_a_opex").innerText = fmt(aOpEx);
+  document.getElementById("pr_m_wages").innerText = fmt(mWages);
+  document.getElementById("pr_a_wages").innerText = fmt(aWages);
+
+  document.getElementById("pr_int_lbl").innerText = `Interest on Bank Loan @ ${ratePct}% P.A.`;
+  document.getElementById("pr_dep_lbl").innerText = `Depreciation on Fixed Assets @ ${depPct}% P.A.`;
+  document.getElementById("pr_m_int").innerText = fmt(mInt);
+  document.getElementById("pr_a_int").innerText = fmt(aInt);
+  document.getElementById("pr_m_dep").innerText = fmt(mDep);
+  document.getElementById("pr_a_dep").innerText = fmt(aDep);
+  document.getElementById("pr_m_cost").innerText = fmt(mCost);
+  document.getElementById("pr_a_cost").innerText = fmt(aCost);
+
+  document.getElementById("pr_m_inc").innerText = fmt(mIncome);
+  document.getElementById("pr_a_inc").innerText = fmt(aInc);
+  document.getElementById("pr_m_cost2").innerText = fmt(mCost);
+  document.getElementById("pr_a_cost2").innerText = fmt(aCost);
+  document.getElementById("pr_m_gross").innerText = fmt(mGross);
+  document.getElementById("pr_a_gross").innerText = fmt(aGross);
+  document.getElementById("pr_prin_lbl").innerText = `c) Less: Bank Principal Repayment (${totalMonths} Months)`;
+  document.getElementById("pr_m_prin").innerText = fmt(mPrin);
+  document.getElementById("pr_a_prin").innerText = fmt(aPrin);
+  document.getElementById("pr_m_net").innerText = fmt(mNet);
+  document.getElementById("pr_a_net").innerText = fmt(aNet);
+
+  // Page 5
+  document.getElementById("sched_title").innerText = `${tenure}-YEAR REPAYMENT SCHEDULE ON LOAN ${numFmt(loan)} @ ${ratePct}% P.A.`;
+  const tbody = document.querySelector("#sched tbody");
+  tbody.innerHTML = "";
+  let bal = loan;
+  for (let y = 0; y < tenure; y++) {
+    const interestYr = bal * rate;
+    const nextBal = Math.max(0, bal - aPrin);
+    tbody.innerHTML += `<tr>
+      <td>${getOrdinal(y + 1)}</td>
+      <td class="num">${numFmt(bal)}</td>
+      <td class="num">${numFmt(aPrin)}</td>
+      <td class="num">${y === tenure - 1 ? "0" : numFmt(nextBal)}</td>
+      <td class="num">${numFmt(interestYr)}</td>
+    </tr>`;
+    bal = nextBal;
+  }
+
+  document.getElementById("dscr_formula").innerText = `${fmt(aInc)} / ${fmt(aCost)}`;
+  document.getElementById("p_dscr").innerText = dscr;
+}
+
+renderProjDropdown(false);
+renderSectorPresets();
+applySchemeDefaults();
+
+const SAVED_REPORTS_KEY = "msme_project_reports_history_v1";
+const DELETED_REPORTS_KEY = "msme_project_reports_deleted_v1";
+let memorySavedReports = [];
+let memoryDeletedReports = [];
+let activeLoadedReportId = null;
+let isTrashOpen = false;
+
+function readDeletedReports() {
+  try {
+    const raw = window.localStorage.getItem(DELETED_REPORTS_KEY);
+    if (!raw) return memoryDeletedReports;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : memoryDeletedReports;
+  } catch (e) {
+    return memoryDeletedReports;
+  }
+}
+
+function writeDeletedReports(list) {
+  memoryDeletedReports = list;
+  try {
+    window.localStorage.setItem(DELETED_REPORTS_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function toggleDeletedHistory() {
+  isTrashOpen = !isTrashOpen;
+  const wrap = document.getElementById("deletedHistoryWrap");
+  const emptyBtn = document.getElementById("emptyTrashBtn");
+  const list = readDeletedReports();
+  if (wrap) wrap.style.display = isTrashOpen ? "block" : "none";
+  if (emptyBtn) emptyBtn.style.display = (isTrashOpen && list.length > 0) ? "" : "none";
+  renderDeletedReportsList();
+}
+
+function restoreDeletedReport(id) {
+  const trash = readDeletedReports();
+  const idx = trash.findIndex(item => item.id === id);
+  if (idx === -1) return;
+  const [restored] = trash.splice(idx, 1);
+  delete restored.deletedAt;
+  writeDeletedReports(trash);
+
+  const active = readSavedReports();
+  active.unshift(restored);
+  writeSavedReports(active);
+
+  renderSavedReportsList();
+renderDeletedReportsList();
+  renderDeletedReportsList();
+}
+
+function permanentDeleteReport(id) {
+  const trash = readDeletedReports().filter(item => item.id !== id);
+  writeDeletedReports(trash);
+  renderDeletedReportsList();
+}
+
+function emptyDeletedHistory() {
+  writeDeletedReports([]);
+  renderDeletedReportsList();
+}
+
+function renderDeletedReportsList() {
+  const trash = readDeletedReports();
+  const toggleBtn = document.getElementById("toggleTrashBtn");
+  const emptyBtn = document.getElementById("emptyTrashBtn");
+  const wrap = document.getElementById("deletedReportsList");
+
+  if (toggleBtn) {
+    toggleBtn.innerText = `Deleted History (${trash.length})${isTrashOpen ? " ▲" : " ▼"}`;
+  }
+  if (emptyBtn) {
+    emptyBtn.style.display = (isTrashOpen && trash.length > 0) ? "" : "none";
+  }
+  if (!wrap) return;
+
+  if (!trash.length) {
+    wrap.innerHTML = `<div style="font-size:11px; color:#881337; text-align:center; padding:6px 4px;">No deleted reports in history.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = trash.map(item => `
+    <div style="background:#ffffff; border:1px solid #fda4af; border-radius:4px; padding:5px 7px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:11.5px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.displayName)}</div>
+        <div style="font-size:10px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.projName)} &bull; ${fmt(item.totalCost || 0)}</div>
+        <div style="font-size:9.5px; color:#9f1239;">Deleted: ${escapeHtml(item.deletedAt || item.savedAt || "")}</div>
+      </div>
+      <div style="display:flex; gap:4px; flex-shrink:0;">
+        <button type="button" onclick="restoreDeletedReport('${item.id}')" style="background:#15803d; color:#fff; border:none; border-radius:3px; padding:3.5px 6.5px; font-size:10px; font-weight:700; cursor:pointer;">Restore</button>
+        <button type="button" onclick="permanentDeleteReport('${item.id}')" title="Delete Forever" style="background:#991b1b; color:#fff; border:none; border-radius:3px; padding:3.5px 6px; font-size:10px; font-weight:600; cursor:pointer;">&times;</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function syncLoadedReportBanner() {
+  const btn = document.getElementById("updateLoadedBtn");
+  const banner = document.getElementById("loadedReportBanner");
+  if (!btn || !banner) return;
+  const list = readSavedReports();
+  const activeItem = activeLoadedReportId ? list.find(x => x.id === activeLoadedReportId) : null;
+  if (activeItem) {
+    btn.style.display = "";
+    banner.style.display = "block";
+    banner.innerHTML = `Editing saved report: <b>${escapeHtml(activeItem.displayName)}</b> — click <b>Update</b> to overwrite or <b>Save Current Report</b> to save as new.`;
+  } else {
+    activeLoadedReportId = null;
+    btn.style.display = "none";
+    banner.style.display = "none";
+    banner.innerHTML = "";
+  }
+}
+
+function updateLoadedReport() {
+  if (!activeLoadedReportId) return;
+  const list = readSavedReports();
+  const idx = list.findIndex(x => x.id === activeLoadedReportId);
+  if (idx === -1) {
+    activeLoadedReportId = null;
+    syncLoadedReportBanner();
+    return;
+  }
+  const updated = collectCurrentReportData();
+  updated.id = list[idx].id;
+  list[idx] = updated;
+  writeSavedReports(list);
+  renderSavedReportsList();
+  syncLoadedReportBanner();
+}
+
+function readSavedReports() {
+  try {
+    const raw = window.localStorage.getItem(SAVED_REPORTS_KEY);
+    if (!raw) return memorySavedReports;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : memorySavedReports;
+  } catch (e) {
+    return memorySavedReports;
+  }
+}
+
+function writeSavedReports(list) {
+  memorySavedReports = list;
+  try {
+    window.localStorage.setItem(SAVED_REPORTS_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function collectCurrentReportData() {
+  const titlePrefix = (document.getElementById("titlePrefix")?.value || "").trim();
+  const rawName = (document.getElementById("name")?.value || "").trim();
+  const displayName = [titlePrefix, rawName].filter(Boolean).join(" ") || "Unnamed Promoter";
+  const projName = (document.getElementById("proj")?.value || "").trim() || "Project Report";
+
+  const item1Cost = +document.getElementById("item1Cost").value || 0;
+  const item2Cost = +document.getElementById("item2Cost").value || 0;
+  const workCap = +document.getElementById("workCap").value || 0;
+  const totalCost = item1Cost + item2Cost + workCap;
+
+  const fields = {};
+  const ids = [
+    "scheme", "titlePrefix", "name", "cat", "areaType", "sector",
+    "relType", "guardianName", "addr", "bankName", "emp", "proj",
+    "item1Cost", "item2Cost", "sectorPresetCat", "workCap", "land",
+    "marginPct", "rate", "tenure", "mIncome", "mOpEx", "mWages", "depRate"
+  ];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) fields[id] = el.value;
+  });
+
+  const now = new Date();
+  const savedAt = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+  return {
+    id: "rpt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    displayName,
+    projName,
+    totalCost,
+    savedAt,
+    fields,
+    subItems: subItems.map(x => ({ name: x.name, amount: +x.amount || 0 }))
+  };
+}
+
+function saveCurrentReport() {
+  const entry = collectCurrentReportData();
+  const list = readSavedReports();
+  list.unshift(entry);
+  writeSavedReports(list);
+  renderSavedReportsList();
+}
+
+function loadSavedReport(id) {
+  const list = readSavedReports();
+  const found = list.find(item => item.id === id);
+  if (!found || !found.fields) return;
+  activeLoadedReportId = found.id;
+
+  Object.entries(found.fields).forEach(([k, v]) => {
+    const el = document.getElementById(k);
+    if (el) el.value = v;
+  });
+
+  const schemeKey = document.getElementById("scheme").value;
+  if (SCHEMES[schemeKey]) {
+    document.getElementById("schemeInfo").innerText = SCHEMES[schemeKey].info;
+    document.getElementById("lblItem1").innerText = SCHEMES[schemeKey].lbl1;
+    document.getElementById("lblItem2").innerText = SCHEMES[schemeKey].lbl2;
+    document.getElementById("lblWorkCap").innerText = SCHEMES[schemeKey].lblWorkCap;
+    document.getElementById("lblOpEx").innerText = SCHEMES[schemeKey].lblOpEx;
+  }
+
+  renderSectorPresets();
+  subItems = Array.isArray(found.subItems) ? found.subItems.map(x => ({ name: x.name, amount: +x.amount || 0 })) : [];
+  renderSubItemsUI();
+  calc();
+  syncLoadedReportBanner();
+}
+
+function deleteSavedReport(id) {
+  if (activeLoadedReportId === id) {
+    activeLoadedReportId = null;
+    syncLoadedReportBanner();
+  }
+  const list = readSavedReports();
+  const target = list.find(item => item.id === id);
+  const remaining = list.filter(item => item.id !== id);
+  writeSavedReports(remaining);
+
+  if (target) {
+    const now = new Date();
+    target.deletedAt = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) + " " + now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    const trash = readDeletedReports();
+    trash.unshift(target);
+    writeDeletedReports(trash);
+  }
+  renderSavedReportsList();
+  renderDeletedReportsList();
+}
+
+function clearAllSavedReports() {
+  activeLoadedReportId = null;
+  const list = readSavedReports();
+  if (list.length > 0) {
+    const now = new Date();
+    const delStamp = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) + " " + now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    const moved = list.map(item => Object.assign({}, item, { deletedAt: delStamp }));
+    const trash = readDeletedReports();
+    writeDeletedReports(moved.concat(trash));
+  }
+  writeSavedReports([]);
+  renderSavedReportsList();
+  renderDeletedReportsList();
+  syncLoadedReportBanner();
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderSavedReportsList() {
+  const wrap = document.getElementById("savedReportsList");
+  if (!wrap) return;
+  const allList = readSavedReports();
+  const q = (document.getElementById("savedSearchInput")?.value || "").trim().toLowerCase();
+  const catFilter = document.getElementById("savedFilterCat")?.value || "ALL";
+
+  const list = allList.filter(item => {
+    const itemCat = item.fields?.cat || "";
+    const matchCat = catFilter === "ALL" || itemCat === catFilter;
+    const hay = `${item.displayName || ""} ${item.projName || ""} ${item.fields?.addr || ""} ${itemCat}`.toLowerCase();
+    const matchQ = !q || hay.includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (!allList.length) {
+    wrap.innerHTML = `<div style="font-size:11.5px; color:#64748b; text-align:center; padding:8px 4px;">No saved reports yet. Click <b>Save Current Report</b> to store a beneficiary's report.</div>`;
+    return;
+  }
+
+  if (!list.length) {
+    wrap.innerHTML = `<div style="font-size:11.5px; color:#64748b; text-align:center; padding:8px 4px;">No matching saved reports found.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(item => `
+    <div style="background:${item.id === activeLoadedReportId ? '#fffbeb' : '#ffffff'}; border:1px solid ${item.id === activeLoadedReportId ? '#f59e0b' : '#cbd5e1'}; border-radius:5px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:12px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.displayName)}</div>
+        <div style="font-size:10.5px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.projName)} &bull; ${fmt(item.totalCost || 0)}</div>
+        <div style="font-size:10px; color:#64748b;">Saved: ${escapeHtml(item.savedAt || "")}</div>
+      </div>
+      <div style="display:flex; gap:4px; flex-shrink:0;">
+        <button type="button" onclick="loadSavedReport('${item.id}')" style="background:#2563eb; color:#fff; border:none; border-radius:3px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">Load</button>
+        <button type="button" onclick="deleteSavedReport('${item.id}')" style="background:#dc2626; color:#fff; border:none; border-radius:3px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+renderSavedReportsList();
+
+</script>
+</body>
+</html>
