@@ -370,37 +370,6 @@
       print-color-adjust: exact;
     }
   }
-
-@media only screen and (max-width: 768px) {
-  body {
-    display: block !important;
-    height: auto !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-  }
-  .sidebar {
-    width: 100% !important;
-    height: auto !important;
-    border-right: none !important;
-    border-bottom: 2px solid var(--border) !important;
-  }
-  .sidebar-body, .sidebar > div {
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-  body > div:not(.sidebar) {
-    width: 100% !important;
-    height: auto !important;
-    padding: 10px !important;
-    overflow-x: auto !important;
-  }
-  .page, table {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-}
 </style>
 </head>
 <body>
@@ -553,60 +522,120 @@
         </label>
       </div>
       <div style="display:flex; gap:5px; align-items:stretch;">
-        <input id="proj" value="" placeholder="Type e.g. Poultry, Fish, Grocery, Hardware, EV Auto..." oninput="syncProj(this.value); renderProjDropdown(true);" style="flex:1;">
+        <input id="proj" value="" placeholder="Type e.g. Fisheries, Poultry, Goat, Grocery, Hardware..." oninput="syncProj(this.value); renderProjDropdown(true);" style="flex:1;">
         <button type="button" id="projDropdownBtn" onclick="toggleProjDropdown(event)" style="background:#1e3a8a; color:#fff; border:none; border-radius:5px; padding:0 11px; font-size:13px; font-weight:700; cursor:pointer; flex-shrink:0;">&#9662;</button>
       </div>
       <div id="projAutoStatus" style="display:none; font-size:10.5px; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; border-radius:4px; padding:3px 7px; margin-top:4px;"></div>
       <div id="projDropdownMenu" style="display:none; margin-top:4px; background:#ffffff; border:1.5px solid #2563eb; border-radius:6px; box-shadow:0 6px 16px rgba(15,23,42,0.15); max-height:190px; overflow-y:auto;"></div>
     </div>
-    <div class="row-2">
-      <div class="form-group">
-        <label id="lblItem1">Machinery / Vehicle Cost (Rs.)</label>
-        <input id="item1Cost" type="number" value="399500" oninput="calc()">
-      </div>
-      <div class="form-group">
-        <label id="lblItem2">Tools / Insurance / Papers (Rs.)</label>
-        <input id="item2Cost" type="number" value="14500" oninput="calc()">
+
+    <!-- Sector Bundle Loader -->
+    <div class="form-group" style="background:#eff6ff; border:1px solid #93c5fd; border-radius:6px; padding:8px;">
+      <label style="color:#1e3a8a; margin-bottom:4px;">Quick Preset Template (Fixed + Working Capital)</label>
+      <div style="display:flex; gap:5px;">
+        <select id="sectorPresetCat" onchange="renderSectorPresets()" style="flex:1; padding:5px 7px; font-size:11.5px; background:#ffffff; border-color:#93c5fd; color:#1e3a8a; font-weight:600;">
+          <option value="FISHERIES_FULL" selected>Fisheries / Fish Farming (Fixed Rs.2.20L + Working Rs.2.80L)</option>
+          <option value="POULTRY_FULL">Poultry / Broiler Farming (Shed/Equipment + Chicks/Feed)</option>
+          <option value="DUCKERY_FULL">Duckery / Duck Farming (Shed/Enclosure + Ducklings/Feed)</option>
+          <option value="GOAT_FULL">Goat Farming / Goatery (Shed/Chaff Cutter + Goats/Feed)</option>
+          <option value="CATTLE_FULL">Cattle / Dairy Farming (Shed/Cans + Milch Cows/Feed)</option>
+          <option value="PIGGERY_FULL">Piggery Farming (Concrete Sty + Piglets/Feed)</option>
+          <option value="AGRICULTURE">Agriculture &amp; Crop Cultivation (Tiller/Pump + Seeds/Fertilizer)</option>
+          <option value="BHUSIMAL">Bhusimal / Grocery Shop (Racks/Scale + Opening Grocery Stock)</option>
+          <option value="HARDWARE">Hardware &amp; Building Materials (Racks/Tools + Cement/TMT Stock)</option>
+          <option value="ELECTRICAL">Electrical &amp; Electronics (Racks/Tester + Wires/MCB/LED Stock)</option>
+          <option value="HW_ELEC_COMBO">Hardware &amp; Electrical Combined (Setup + Hardware/Electrical Stock)</option>
+          <option value="TRANSPORT">Service / Transport (Vehicle, Insurance, Registration, Battery, GPS)</option>
+          <option value="MANUFACTURING">Manufacturing / Machinery (Rubber Scrap Machine + Raw Rubber)</option>
+          <option value="FOOD">Food Processing / Bakery &amp; Mill (Oven/Mixer + Flour/Packaging)</option>
+          <option value="TRADING">Trading / Cloth &amp; Retail (Racks/Counter + Readymade Stock)</option>
+          <option value="SERVICE_DTP">DTP, Xerox &amp; Digital Centre (PC/Printer + Paper/Toner Stock)</option>
+        </select>
+        <button type="button" onclick="loadSectorBundle()" style="background:#1e3a8a; color:#fff; border:none; border-radius:4px; padding:5px 9px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">Load All</button>
       </div>
     </div>
+
+    <!-- 1. FIXED CAPITAL COSTS (FLEXIBLE & EDITABLE) -->
     <div class="form-group" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:9px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-        <label style="margin:0; color:#1e3a8a;">Sector Options (a, b, c, d, e... Auto Amount)</label>
-        <button type="button" onclick="loadSectorBundle()" style="background:#1e3a8a; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;">Load Set</button>
-        <button type="button" onclick="addSubItem()" style="background:#2563eb; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;">+ Row</button>
-        <button type="button" onclick="clearAllSubItems()" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:10.5px; font-weight:600; cursor:pointer; white-space:nowrap;">Clear</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; gap:5px;">
+        <label style="margin:0; color:#1e3a8a; font-size:11.5px;">1. Fixed Capital Costs (One-Time Setup)</label>
+        <div style="display:flex; gap:4px;">
+          <button type="button" onclick="addSubItem()" style="background:#2563eb; color:#fff; border:none; border-radius:4px; padding:3px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">+ Row</button>
+          <button type="button" onclick="clearAllSubItems()" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:3px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">Clear</button>
+        </div>
       </div>
-      <div style="margin-bottom:6px;">
-        <select id="sectorPresetCat" onchange="renderSectorPresets()" style="padding:5px 7px; font-size:11.5px; background:#eff6ff; border-color:#93c5fd; color:#1e3a8a; font-weight:600;">
-          <option value="TRANSPORT" selected>Service / Transport (Vehicle, Insurance, Registration, Battery, GPS, Accessories)</option>
-          <option value="HARDWARE">Hardware &amp; Building Materials (Cement, TMT Bars, Bricks/Sand, Locks/Hinges, Tools, Racks)</option>
-          <option value="ELECTRICAL">Electrical &amp; Electronics (Wires/Cables, MCB/DB/Switches, LED/Fans, Inverter/Stabilizer, Fittings)</option>
-          <option value="HW_ELEC_COMBO">Hardware &amp; Electrical Combined (Cement/TMT, Pipes/Sanitary, Wires/MCB, LED/Fans, Tools/Racks)</option>
-          <option value="BHUSIMAL">Bhusimal / Grocery Shop (Rice, Dal, Atta, Mustard/Refined Oil, Spices, Sugar/Tea, Soap, Racks &amp; Scale)</option>
-          <option value="AGRICULTURE">Agriculture &amp; Crop Cultivation (Power Tiller, Irrigation Pump, Seeds, Fertilizers, Sprayer, Fencing/Polyhouse)</option>
-          <option value="MANUFACTURING">Manufacturing / Machinery (Rubber Scrap Machine, Motor, Cutting, Welding, Tools)</option>
-          <option value="TRADING">Trading / Cloth &amp; Retail (Jeans, Shirt, T-Shirt, Trouser, Pant, Racks)</option>
-          <option value="FOOD">Food Processing / Bakery &amp; Mill (Bakery Oven, Mixer, Sealer, Raw Material &amp; Packaging, Setup)</option>
-          <option value="AGRI_FISH">Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle, Piggery, Feed &amp; Medicines)</option>
-        </select>
-      </div>
-      <div id="sectorPresetButtons" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:7px;"></div>
-      <div style="display:grid; grid-template-columns: 1.4fr 1fr auto; gap:6px; margin-bottom:7px;">
-        <input id="newItemName" type="text" placeholder="Type custom item name (a, b, c, d, e...)..." style="padding:5px 7px; font-size:12px;">
-        <input id="newItemAmt" type="number" step="100" min="0" placeholder="Amount (Rs.)" style="padding:5px 7px; font-size:12px;">
-        <button type="button" onclick="addFromQuickInputs()" style="background:#0f766e; color:#fff; border:none; border-radius:4px; padding:5px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">Add</button>
+      <div id="sectorPresetButtons" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;"></div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 0.75fr auto; gap:4px; margin-bottom:6px;">
+        <input id="newItemName" type="text" placeholder="Item Description..." style="padding:4px 6px; font-size:11px;">
+        <input id="newItemSpec" type="text" placeholder="Specification..." style="padding:4px 6px; font-size:11px;">
+        <input id="newItemAmt" type="number" step="500" min="0" placeholder="Rs." style="padding:4px 6px; font-size:11px;">
+        <button type="button" onclick="addFromQuickInputs()" style="background:#0f766e; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:11px; font-weight:600; cursor:pointer;">Add</button>
       </div>
       <div id="subItemsList" style="display:flex; flex-direction:column; gap:6px;"></div>
-      <div id="subItemsHint" style="font-size:11px; color:#475569; margin-top:5px;">Click <b>Load Sector Set</b> or individual item buttons to auto-generate a), b), c), d), e)... amounts in Section A.</div>
-    </div>
-    <div class="row-2">
-      <div class="form-group">
-        <label id="lblWorkCap">Working Capital / Stock (Rs.)</label>
-        <input id="workCap" type="number" value="0" oninput="calc()">
+      <div id="subItemsHint" style="font-size:10.5px; color:#475569; margin-top:5px;">Edit item name, specification, or cost freely.</div>
+      <div class="row-2" style="margin-top:6px;">
+        <div>
+          <label id="lblItem1" style="font-size:10.5px;">Total Fixed Assets (Rs.)</label>
+          <input id="item1Cost" type="number" value="220000" oninput="calc()" style="padding:5px 7px; font-size:12px;">
+        </div>
+        <div>
+          <label id="lblItem2" style="font-size:10.5px;">Other Setup / Reg. Cost (Rs.)</label>
+          <input id="item2Cost" type="number" value="0" oninput="calc()" style="padding:5px 7px; font-size:12px;">
+        </div>
       </div>
-      <div class="form-group">
-        <label>Land & Building / Shop</label>
-        <input id="land" value="Own" oninput="calc()">
+    </div>
+
+    <!-- 2. WORKING CAPITAL COSTS (FLEXIBLE & EDITABLE FOR ALL SECTORS) -->
+    <div class="form-group" style="background:#f0fdf4; border:1px solid #86efac; border-radius:6px; padding:9px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; gap:4px;">
+        <label style="margin:0; color:#166534; font-size:11.5px;">2. Working Capital Costs (All Sectors)</label>
+        <div style="display:flex; gap:4px;">
+          <button type="button" onclick="loadWcSectorBundle()" style="background:#166534; color:#fff; border:none; border-radius:4px; padding:3px 6px; font-size:10px; font-weight:700; cursor:pointer;">Load WC</button>
+          <button type="button" onclick="addWcItem()" style="background:#15803d; color:#fff; border:none; border-radius:4px; padding:3px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">+ Row</button>
+          <button type="button" onclick="clearAllWcItems()" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:3px 7px; font-size:10.5px; font-weight:600; cursor:pointer;">Clear</button>
+        </div>
+      </div>
+      <div style="margin-bottom:5px;">
+        <select id="wcSectorPresetCat" onchange="renderWcPresetsOnly()" style="padding:4px 6px; font-size:11px; background:#ffffff; border-color:#86efac; color:#14532d; font-weight:600;">
+          <option value="FISHERIES_FULL" selected>WC Option: Fisheries (Lime, Fingerlings, Feed, Probiotics, Fuel, Labor)</option>
+          <option value="POULTRY_FULL">WC Option: Poultry / Broiler (Chicks, Feed, Vaccines, Litter, Labor)</option>
+          <option value="DUCKERY_FULL">WC Option: Duckery (Ducklings, Feed/Grain, Vaccines, Caretaker)</option>
+          <option value="GOAT_FULL">WC Option: Goat Farming (Concentrate Feed, Fodder, Vet, Labor)</option>
+          <option value="CATTLE_FULL">WC Option: Cattle / Dairy (Cattle Feed, Fodder, Vet/AI, Labor)</option>
+          <option value="PIGGERY_FULL">WC Option: Piggery (Pig Feed, Vaccines/Medicines, Water/Labor)</option>
+          <option value="AGRICULTURE">WC Option: Agriculture / Crops (Seeds, Manure/Fertilizer, Mulching, Labor)</option>
+          <option value="BHUSIMAL">WC Option: Bhusimal / Grocery (Rice, Dal, Oil, Spices, Sugar/Tea, FMCG)</option>
+          <option value="HARDWARE">WC Option: Hardware Store (Cement, TMT Bars, PVC Pipes, Locks/Tools)</option>
+          <option value="ELECTRICAL">WC Option: Electrical Store (Wires/Cables, Switches/MCB, LED/Fans, Inverter)</option>
+          <option value="HW_ELEC_COMBO">WC Option: Hardware + Electrical Combo Stock</option>
+          <option value="TRANSPORT">WC Option: Service / Transport (Insurance, Permit, Fuel/Charging, Service)</option>
+          <option value="MANUFACTURING">WC Option: Manufacturing / Rubber Scrap (Raw Rubber, Power, Labor)</option>
+          <option value="FOOD">WC Option: Food Processing / Bakery (Flour, Sugar, Oil, Packaging, Fuel)</option>
+          <option value="TRADING">WC Option: Cloth / Retail Shop (Jeans, Trousers, Shirts, Sarees/Kids)</option>
+          <option value="SERVICE_DTP">WC Option: DTP / Xerox / Digital Centre (Paper, Toner, Power, Internet)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:6px;">
+        <input id="wcSubtitle" type="text" value="First Crop Cycle — Operational expenses for the first 8–10 month production cycle" placeholder="Cycle note (e.g. First Crop Cycle / Opening Stock)" oninput="calc()" style="padding:4px 7px; font-size:11px; background:#ffffff; border-color:#86efac;">
+      </div>
+      <div id="wcPresetButtons" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;"></div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 0.75fr auto; gap:4px; margin-bottom:6px;">
+        <input id="newWcName" type="text" placeholder="Item Description..." style="padding:4px 6px; font-size:11px; background:#ffffff;">
+        <input id="newWcSpec" type="text" placeholder="Specification..." style="padding:4px 6px; font-size:11px; background:#ffffff;">
+        <input id="newWcAmt" type="number" step="500" min="0" placeholder="Rs." style="padding:4px 6px; font-size:11px; background:#ffffff;">
+        <button type="button" onclick="addWcFromQuickInputs()" style="background:#166534; color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:11px; font-weight:600; cursor:pointer;">Add</button>
+      </div>
+      <div id="wcItemsList" style="display:flex; flex-direction:column; gap:6px;"></div>
+      <div id="wcItemsHint" style="font-size:10.5px; color:#166534; margin-top:5px;">Edit working capital items, specs, or amounts freely.</div>
+      <div class="row-2" style="margin-top:6px;">
+        <div>
+          <label id="lblWorkCap" style="font-size:10.5px;">Total Working Capital (Rs.)</label>
+          <input id="workCap" type="number" value="280000" oninput="calc()" style="padding:5px 7px; font-size:12px; background:#ffffff;">
+        </div>
+        <div>
+          <label style="font-size:10.5px;">Land &amp; Building / Pond</label>
+          <input id="land" value="Own" oninput="calc()" style="padding:5px 7px; font-size:12px; background:#ffffff;">
+        </div>
       </div>
     </div>
 
@@ -775,29 +804,52 @@
   <!-- PAGE 3 -->
   <div class="page">
     <div class="page-content">
-      <h2>A. FIXED CAPITAL, WORKING CAPITAL & MEANS OF FINANCE</h2>
-      <table>
+      <h2>A. FIXED CAPITAL, WORKING CAPITAL &amp; MEANS OF FINANCE</h2>
+
+      <h3 style="text-align:left; margin-top:10px; color:#1e3a8a;">1. Fixed Capital Costs (One-Time Setup &mdash; <span id="fc_head_tot">Rs. 2,20,000/-</span>)</h3>
+      <table style="margin-top:6px;">
         <thead>
-          <tr><th>Sl. No.</th><th>Particulars</th><th class="num">Amount (Rs.)</th></tr>
+          <tr>
+            <th style="width:8%;">Sl. No.</th>
+            <th style="width:28%;">Item Description</th>
+            <th style="width:44%;">Particulars / Specification</th>
+            <th class="num" style="width:20%;">Estimated Cost (Rs.)</th>
+          </tr>
         </thead>
-        <tbody id="secA_tbody">
-          <tr><td>1</td><td>Land &amp; Building / Shop Premises</td><td class="num" id="b_land">Own</td></tr>
-          <tr><td>2</td><td><b>Fixed Assets / Machinery / Stock / Items:</b></td><td></td></tr>
-        </tbody>
+        <tbody id="secA_tbody"></tbody>
         <tfoot>
-          <tr class="bold-row"><td></td><td>TOTAL FIXED CAPITAL</td><td class="num" id="b_fixed"></td></tr>
+          <tr class="bold-row"><td colspan="3">Total Fixed Capital</td><td class="num" id="b_fixed"></td></tr>
         </tfoot>
       </table>
 
-      <h3 style="text-align:left; margin-top:20px;">B. TOTAL PROJECT COST</h3>
-      <table>
-        <tr><td>a) Fixed Capital</td><td class="num" id="b_fixed2"></td></tr>
+      <div id="wc_table_wrap" style="margin-top:16px;">
+        <h3 style="text-align:left; margin:0; color:#1e3a8a;">2. Working Capital Costs (<span id="wc_head_tot">Rs. 2,80,000/-</span>)</h3>
+        <p id="wc_cycle_note" style="margin:3px 0 6px; font-size:12px; font-style:italic; color:#475569;"></p>
+        <table style="margin-top:4px;">
+          <thead>
+            <tr>
+              <th style="width:8%;">Sl. No.</th>
+              <th style="width:28%;">Item Description</th>
+              <th style="width:44%;">Particulars / Specification</th>
+              <th class="num" style="width:20%;">Estimated Cost (Rs.)</th>
+            </tr>
+          </thead>
+          <tbody id="secWC_tbody"></tbody>
+          <tfoot>
+            <tr class="bold-row"><td colspan="3">Total Working Capital</td><td class="num" id="b_work_table"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <h3 style="text-align:left; margin-top:16px;">B. TOTAL PROJECT COST</h3>
+      <table style="margin-top:6px;">
+        <tr><td>a) Fixed Capital (One-Time Setup)</td><td class="num" id="b_fixed2"></td></tr>
         <tr><td id="b_work_lbl">b) Working Capital</td><td class="num" id="b_work"></td></tr>
         <tr class="bold-row"><td>TOTAL PROJECT COST</td><td class="num" id="b_total"></td></tr>
       </table>
 
-      <h3 style="text-align:left; margin-top:20px;">C. MEANS OF FINANCE</h3>
-      <table>
+      <h3 style="text-align:left; margin-top:16px;">C. MEANS OF FINANCE</h3>
+      <table style="margin-top:6px;">
         <tr><td id="b_loan_lbl">a) Bank Loan</td><td class="num" id="b_loan"></td></tr>
         <tr><td id="b_margin_lbl">b) Promoter's Margin Money</td><td class="num" id="b_margin"></td></tr>
         <tr class="bold-row"><td>TOTAL MEANS OF FINANCE</td><td class="num" id="b_total2"></td></tr>
@@ -1101,7 +1153,9 @@ function applySchemeDefaults() {
   document.getElementById("mOpEx").value = s.mOpEx;
   document.getElementById("mWages").value = s.mWages;
   subItems = [];
+  wcItems = [];
   renderSubItemsUI();
+  renderWcItemsUI();
   calc();
 }
 
@@ -1123,164 +1177,579 @@ function triggerPrintOrPdf() {
   } catch (err) {}
 }
 
+const SECTOR_ITEM_PRESETS = {
+  FISHERIES_FULL: {
+    wcSubtitle: "First Crop Cycle — Operational expenses for the first 8–10 month production cycle",
+    fixed: [
+      { name: "Pond Renovation & Dyke Strengthening", spec: "Earthwork, excavation, and embankment repair", amount: 90000 },
+      { name: "Water Supply & Drainage System", spec: "2 HP water pump set, inlet/outlet pipes & fittings", amount: 45000 },
+      { name: "Farm Infrastructure", spec: "Watchman/feed storage shed and perimeter fencing", amount: 35000 },
+      { name: "Equipment & Machinery", spec: "Aerator / oxygen system, water testing kit, weighing scale", amount: 30000 },
+      { name: "Harvesting Gear & Crates", spec: "Drag net, cast net, and plastic fish crates", amount: 20000 }
+    ],
+    working: [
+      { name: "Pond Preparation", spec: "Agricultural lime, organic manure (cow dung), urea, SSP", amount: 20000 },
+      { name: "Fish Seed (Fingerlings)", spec: "Healthy fingerlings and transportation", amount: 45000 },
+      { name: "Fish Feed", spec: "Formulated floating/sinking pellet feed", amount: 145000 },
+      { name: "Health & Water Management", spec: "Probiotics, mineral mixture, vitamins, and disinfectants", amount: 15000 },
+      { name: "Electricity & Fuel", spec: "Diesel / electricity charges for water pump and aerator", amount: 15000 },
+      { name: "Labor & Harvesting", spec: "Watchman wages and netting labor charges", amount: 40000 }
+    ]
+  },
+  POULTRY_FULL: {
+    wcSubtitle: "First Batch Cycle — Operational expenses for commercial broiler/layer batch",
+    fixed: [
+      { name: "Poultry Shed Construction", spec: "Bamboo/brick structure, GI sheet roof & wire mesh fencing", amount: 110000 },
+      { name: "Brooding & Feeding Equipment", spec: "Automatic drinkers, jumbo feeders, brooder hover & bulbs", amount: 32000 },
+      { name: "Water Supply & Electrification", spec: "Overhead water tank, pipeline, wiring & inverter backup", amount: 28000 },
+      { name: "Feed Store & Weighing Scale", spec: "Feed storage room, digital hanging scale & crates", amount: 20000 }
+    ],
+    working: [
+      { name: "Day-Old Chicks", spec: "Vaccinated high-yield broiler/layer chicks & transport", amount: 55000 },
+      { name: "Poultry Feed", spec: "Pre-starter, starter & finisher balanced crumble feed", amount: 135000 },
+      { name: "Vaccines & Medicines", spec: "Lasota, Gumboro vaccines, vitamins, liver tonic & litter", amount: 18000 },
+      { name: "Electricity & Litter Cost", spec: "Brooding heating, lighting & rice husk bedding", amount: 14000 },
+      { name: "Farm Labor Charges", spec: "Attendant wages & cleaning charges", amount: 28000 }
+    ]
+  },
+  DUCKERY_FULL: {
+    wcSubtitle: "First Production Cycle — Operational expenses for duck rearing & egg/meat cycle",
+    fixed: [
+      { name: "Duck Shed & Night Shelter", spec: "Ventilated shed with dry floor & night enclosure", amount: 75000 },
+      { name: "Water Tank & Pond Fencing", spec: "Nylon net fencing & shallow bathing water trough", amount: 35000 },
+      { name: "Feeders, Drinkers & Crates", spec: "Plastic feeders, waterers & egg/bird transport crates", amount: 20000 }
+    ],
+    working: [
+      { name: "Ducklings Stock", spec: "Khaki Campbell / Indian Runner ducklings & transport", amount: 48000 },
+      { name: "Duck Feed & Grain", spec: "Balanced duck mash, broken rice & shell grit", amount: 95000 },
+      { name: "Vaccines & Health Care", spec: "Duck plague/cholera vaccines, vitamins & minerals", amount: 12000 },
+      { name: "Labor & Maintenance", spec: "Caretaker wages & shed sanitation", amount: 25000 }
+    ]
+  },
+  GOAT_FULL: {
+    wcSubtitle: "First Rearing Cycle — Operational expenses for commercial goatery unit",
+    fixed: [
+      { name: "Raised Goat Shed Construction", spec: "Slatted wooden/bamboo floor, tin roof & partitioned pens", amount: 95000 },
+      { name: "Breeding Goats (Does & Buck)", spec: "Improved Black Bengal / Crossbred goats (15+1 unit)", amount: 125000 },
+      { name: "Fodder Cutter & Farm Tools", spec: "Manual/electric chaff cutter, feeders, water troughs & scale", amount: 25000 }
+    ],
+    working: [
+      { name: "Concentrate Feed & Mineral Mix", spec: "Balanced pellet feed, maize crush, oil cake & salt", amount: 65000 },
+      { name: "Green Fodder Cultivation", spec: "Napier/hybrid fodder slips, manure & irrigation", amount: 20000 },
+      { name: "Veterinary & Vaccination", spec: "PPR, ET, FMD vaccines, dewormers & tonics", amount: 15000 },
+      { name: "Attendant Labor Charges", spec: "Grazing & shed cleaning attendant wages", amount: 30000 }
+    ]
+  },
+  CATTLE_FULL: {
+    wcSubtitle: "First Lactation Cycle — Operational expenses for dairy cattle farming",
+    fixed: [
+      { name: "Dairy Cattle Shed & Manger", spec: "Concrete flooring, drainage, feeding manger & roof", amount: 110000 },
+      { name: "High-Yield Milch Cows", spec: "Crossbred Jersey / HF lactating cows with calves", amount: 180000 },
+      { name: "Dairy Equipment & Chaff Cutter", spec: "Motorized chaff cutter, SS milk cans, sprayer & water pump", amount: 35000 }
+    ],
+    working: [
+      { name: "Cattle Feed & Supplements", spec: "Balanced dairy concentrate, mustard oil cake & mineral mix", amount: 95000 },
+      { name: "Dry & Green Fodder", spec: "Paddy straw, green grass & silage stock", amount: 35000 },
+      { name: "Veterinary & AI Charges", spec: "Deworming, vaccination, mastitis care & medicines", amount: 15000 },
+      { name: "Dairy Labor & Electricity", spec: "Milking/shed worker wages & water pump power", amount: 35000 }
+    ]
+  },
+  PIGGERY_FULL: {
+    wcSubtitle: "First Fattening / Breeding Cycle — Operational expenses for piggery unit",
+    fixed: [
+      { name: "Piggery Sty Construction", spec: "Concrete floor, brick partitions, water wallow & drainage", amount: 105000 },
+      { name: "Improved Breed Piglets / Gilts", spec: "Large White Yorkshire / Hampshire crossbred stock", amount: 85000 },
+      { name: "Water Pump, Pipes & Scale", spec: "1 HP pump, hose pipes, feeders & weighing equipment", amount: 25000 }
+    ],
+    working: [
+      { name: "Balanced Pig Feed", spec: "Creep, grower & finisher balanced concentrate ration", amount: 115000 },
+      { name: "Vaccines & Medicines", spec: "Swine fever vaccine, iron injection, dewormers & disinfectants", amount: 15000 },
+      { name: "Labor, Water & Electricity", spec: "Cleaning labor & pump electricity charges", amount: 25000 }
+    ]
+  },
+  AGRICULTURE: {
+    wcSubtitle: "First Crop Season — Operational expenses for land preparation, seeds & harvest",
+    fixed: [
+      { name: "Power Tiller / Mini Tractor", spec: "Diesel power tiller with rotary plough & cage wheel", amount: 145000 },
+      { name: "Irrigation Pump & Pipeline", spec: "Solar/electric water pump set, HDPE pipes & sprinklers", amount: 55000 },
+      { name: "Polyhouse / Shade Net & Fencing", spec: "UV stabilized shade net, GI wire fencing & gates", amount: 65000 },
+      { name: "Sprayer & Harvesting Tools", spec: "Battery knapsack sprayer, brush cutter & plastic crates", amount: 25000 }
+    ],
+    working: [
+      { name: "High-Yield Seeds & Saplings", spec: "Hybrid vegetable/paddy seeds & nursery seedlings", amount: 32000 },
+      { name: "Manure & Bio-Fertilizers", spec: "Vermicompost, cow dung manure, NPK & micronutrients", amount: 38000 },
+      { name: "Plant Protection & Mulching", spec: "Bio-pesticides, pheromone traps & mulch film", amount: 18000 },
+      { name: "Field Labor & Fuel", spec: "Ploughing diesel, sowing, weeding & harvesting labor", amount: 42000 }
+    ]
+  },
+  BHUSIMAL: {
+    wcSubtitle: "Opening Inventory & Monthly Operational Working Capital",
+    fixed: [
+      { name: "Shop Racks & Display Counters", spec: "Heavy-duty slotted angle steel racks & glass counter", amount: 45000 },
+      { name: "Weighing Scale & Sealing Machine", spec: "Digital platform/table scale & pouch sealing machine", amount: 18000 },
+      { name: "Storage Bins, Drums & Furniture", spec: "Food-grade grain drums, chair & shop signboard", amount: 22000 }
+    ],
+    working: [
+      { name: "Rice, Atta, Maida & Suji", spec: "Wholesale bags of fine/boiled rice, wheat flour & suji", amount: 75000 },
+      { name: "Dal & Pulses Stock", spec: "Masoor, Moong, Arhar, Chana dal & whole pulses", amount: 48000 },
+      { name: "Edible Oils & Ghee", spec: "Mustard oil, refined soybean/sunflower oil & ghee", amount: 55000 },
+      { name: "Spices, Sugar, Tea & Salt", spec: "Packaged masala, loose/packet tea, sugar & iodized salt", amount: 42000 },
+      { name: "FMCG, Soap & Packaged Foods", spec: "Detergents, soaps, biscuits, noodles & daily essentials", amount: 45000 }
+    ]
+  },
+  HARDWARE: {
+    wcSubtitle: "Opening Building Material & Hardware Inventory",
+    fixed: [
+      { name: "Heavy Duty Steel Racks & Counter", spec: "Reinforced MS racks for hardware & billing counter", amount: 48000 },
+      { name: "Digital Platform Weighing Scale", spec: "300 kg electronic platform scale & cutting tools", amount: 22000 }
+    ],
+    working: [
+      { name: "Cement Stock (OPC / PPC)", spec: "Wholesale cement bags from authorized dealers", amount: 95000 },
+      { name: "TMT Steel Bars & Binding Wire", spec: "8mm to 16mm TMT rods & GI binding wire", amount: 110000 },
+      { name: "PVC / GI Pipes & Fittings", spec: "Water supply pipes, elbows, valves & sanitary items", amount: 55000 },
+      { name: "Locks, Hinges & Hand Tools", spec: "Door fittings, nails, screws, hammers & wrenches", amount: 45000 }
+    ]
+  },
+  ELECTRICAL: {
+    wcSubtitle: "Opening Electrical Goods & Lighting Inventory",
+    fixed: [
+      { name: "Display Racks, Boards & Counter", spec: "Wall display panels for switches/lights & glass counter", amount: 42000 },
+      { name: "Testing & Servicing Kit", spec: "Digital multimeter, clamp meter, series board & tools", amount: 15000 }
+    ],
+    working: [
+      { name: "Copper Wires & Cables", spec: "FR PVC insulated house wiring coils & armoured cables", amount: 90000 },
+      { name: "Switches, MCB & DB Boxes", spec: "Modular switches, sockets, MCB, RCCB & distribution boards", amount: 65000 },
+      { name: "LED Lights & Ceiling Fans", spec: "LED bulbs, tube lights, panel lights & energy-saving fans", amount: 75000 },
+      { name: "Inverters, Batteries & Stabilizers", spec: "Home UPS, tubular batteries & voltage stabilizers", amount: 60000 }
+    ]
+  },
+  HW_ELEC_COMBO: {
+    wcSubtitle: "Opening Composite Hardware & Electrical Stock",
+    fixed: [
+      { name: "Display Racks, Counters & Scale", spec: "Heavy racks, electrical display boards & digital scale", amount: 55000 }
+    ],
+    working: [
+      { name: "Cement, TMT & Pipe Fittings", spec: "Construction hardware, PVC pipes & sanitary items", amount: 135000 },
+      { name: "Locks, Hinges & Tools", spec: "Fasteners, hand tools & door hardware", amount: 45000 },
+      { name: "Electrical Wires, Switches & MCB", spec: "House wiring coils, modular switches & switchgear", amount: 85000 },
+      { name: "LED Lights, Fans & Inverter", spec: "Lighting fixtures, fans & power backup units", amount: 70000 }
+    ]
+  },
+  TRANSPORT: {
+    wcSubtitle: "Initial Operational, Insurance & Permit Working Capital",
+    fixed: [
+      { name: "Vehicle / EV Auto Cost", spec: "Commercial passenger/goods vehicle chassis & body", amount: 399500 },
+      { name: "Battery, Charger & GPS", spec: "Traction battery pack, smart charger & GPS tracker", amount: 45000 },
+      { name: "Accessories & Hood Fittings", spec: "Heavy bumper, mat, tarpaulin cover & tool kit", amount: 8500 }
+    ],
+    working: [
+      { name: "Insurance & Registration", spec: "Comprehensive commercial insurance, R/C & road permit", amount: 21000 },
+      { name: "Initial Charging / Fuel & Servicing", spec: "First quarter electricity/fuel & preventive maintenance", amount: 12000 }
+    ]
+  },
+  MANUFACTURING: {
+    wcSubtitle: "Raw Material & Production Operational Working Capital",
+    fixed: [
+      { name: "Rubber Scrap / Processing Machine", spec: "Heavy duty crepe/scrap roller machine with gearbox", amount: 240000 },
+      { name: "Electric Motor & Control Panel", spec: "3-phase induction motor, starter & main switchboard", amount: 38000 },
+      { name: "Cutting, Welding & Tools", spec: "Cutter attachment, welding set & installation wiring", amount: 45000 }
+    ],
+    working: [
+      { name: "Raw Rubber Scrap / Input Stock", spec: "Field coagulum / cup lump raw rubber stock", amount: 65000 },
+      { name: "Power, Chemicals & Labor", spec: "Industrial electricity, formic acid/water & operator wages", amount: 30000 }
+    ]
+  },
+  FOOD: {
+    wcSubtitle: "Raw Ingredients, Packaging & Operational Working Capital",
+    fixed: [
+      { name: "Bakery Oven / Processing Unit", spec: "Commercial rotary/deck oven or pulverizer machine", amount: 210000 },
+      { name: "Dough Mixer & Sealer", spec: "Planetary mixer, band sealer & digital weighing scale", amount: 75000 },
+      { name: "Trays, Utensils & FSSAI Setup", spec: "SS baking trays, racks, display case & hygiene setup", amount: 35000 }
+    ],
+    working: [
+      { name: "Flour, Sugar, Oil & Ingredients", spec: "Maida, wheat, sugar, yeast, butter & flavourings", amount: 55000 },
+      { name: "Food-Grade Packaging & Fuel", spec: "Printed pouches, boxes, LPG/power & helper wages", amount: 35000 }
+    ]
+  },
+  TRADING: {
+    wcSubtitle: "Opening Readymade Garments & Retail Inventory",
+    fixed: [
+      { name: "Display Racks, Hangers & Counter", spec: "Wall garment channels, mannequins, mirror & billing desk", amount: 45000 }
+    ],
+    working: [
+      { name: "Jeans & Trousers Stock", spec: "Assorted men's & women's denim jeans and cotton trousers", amount: 115000 },
+      { name: "Shirts & T-Shirts Stock", spec: "Formal/casual shirts, polo & round-neck t-shirts", amount: 95000 },
+      { name: "Sarees, Kidswear & Innerwear", spec: "Seasonal ethnic wear, kids' sets & daily garments", amount: 65000 }
+    ]
+  },
+  SERVICE_DTP: {
+    wcSubtitle: "Initial Consumables, Paper, Toner & Operational Working Capital",
+    fixed: [
+      { name: "Computers, Laptop & Software", spec: "Desktop PCs, billing/DTP software & accessories", amount: 110000 },
+      { name: "Heavy Duty Xerox & Colour Printer", spec: "Multifunction laser copier & photo/colour printer", amount: 95000 },
+      { name: "UPS, Inverter & Shop Furniture", spec: "Online UPS backup, lamination machine, counter & chairs", amount: 55000 }
+    ],
+    working: [
+      { name: "A4/Legal Paper & Photo Sheet Stock", spec: "Wholesale copier paper reams, glossy sheets & envelopes", amount: 22000 },
+      { name: "Toner Cartridges, Ink & Binding Stock", spec: "Laser toner, colour ink bottles, lamination pouches & spirals", amount: 18000 },
+      { name: "Electricity, Internet & Helper Wages", spec: "High-speed broadband, commercial power & initial wages", amount: 20000 }
+    ]
+  }
+};
+
 const SMART_PROJECT_RULES = [
   {
     keywords: ["fish", "fishery", "fisheries", "pond", "pisciculture", "মাছ"],
     sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
-    presetCat: "AGRI_FISH",
-    mIncome: 45000, mOpEx: 14000, mWages: 4000,
-    items: [
-      { name: "Fish Fingerlings / Spawn Stock", amount: 65000 },
-      { name: "Pond Preparation, Netting & Liming", amount: 45000 },
-      { name: "Floating Fish Feed Stock", amount: 55000 },
-      { name: "Water Pump / Aerator & Accessories", amount: 35000 },
-      { name: "Medicines, Minerals & Supplements", amount: 12000 }
-    ]
+    presetCat: "FISHERIES_FULL",
+    mIncome: 48000, mOpEx: 16000, mWages: 4000
   },
   {
     keywords: ["poultry", "broiler", "chicken", "hen", "layer", "মুরগি"],
     sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
-    presetCat: "AGRI_FISH",
-    mIncome: 48000, mOpEx: 18000, mWages: 4000,
-    items: [
-      { name: "Poultry / Broiler Day-Old Chicks Stock", amount: 55000 },
-      { name: "Poultry Shed Construction & Wire Mesh", amount: 85000 },
-      { name: "Starter & Finisher Poultry Feed", amount: 65000 },
-      { name: "Feeders, Drinkers & Brooder Lights", amount: 22000 },
-      { name: "Vaccines, Medicines & Disinfectants", amount: 13000 }
-    ]
+    presetCat: "POULTRY_FULL",
+    mIncome: 52000, mOpEx: 20000, mWages: 4000
   },
   {
     keywords: ["duck", "duckery", "হাঁস"],
     sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
-    presetCat: "AGRI_FISH",
-    mIncome: 42000, mOpEx: 14000, mWages: 3500,
-    items: [
-      { name: "Khaki Campbell / Ducklings Stock", amount: 48000 },
-      { name: "Duck Shed & Water Tank / Enclosure", amount: 60000 },
-      { name: "Duck Feed & Grain Stock", amount: 45000 },
-      { name: "Feeders, Drinkers & Fencing Net", amount: 18000 },
-      { name: "Vaccines & Veterinary Medicines", amount: 10000 }
-    ]
+    presetCat: "DUCKERY_FULL",
+    mIncome: 44000, mOpEx: 15000, mWages: 3500
   },
   {
     keywords: ["goat", "goatery", "ছাগল"],
     sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
-    presetCat: "AGRI_FISH",
-    mIncome: 46000, mOpEx: 12000, mWages: 4000,
-    items: [
-      { name: "Improved Breed Goats (Black Bengal / Boer)", amount: 110000 },
-      { name: "Raised Wooden / Bamboo Goat Shed", amount: 65000 },
-      { name: "Concentrate Goat Feed & Mineral Mixture", amount: 35000 },
-      { name: "Fodder Cultivation & Chaff Cutter", amount: 22000 },
-      { name: "Deworming, Vaccines & Medicines", amount: 12000 }
-    ]
+    presetCat: "GOAT_FULL",
+    mIncome: 48000, mOpEx: 13000, mWages: 4000
   },
   {
     keywords: ["cattle", "dairy", "cow", "milk", "গরু", "দুগ্ধ"],
     sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
-    presetCat: "AGRI_FISH",
-    mIncome: 58000, mOpEx: 20000, mWages: 5000,
-    items: [
-      { name: "High-Yield Milch Cows (Crossbred)", amount: 160000 },
-      { name: "Cattle Shed, Manger & Flooring Setup", amount: 75000 },
-      { name: "Balanced Cattle Feed & Oil Cake", amount: 45000 },
-      { name: "Milk Cans, Chaff Cutter & Water Trough", amount: 25000 },
-      { name: "Veterinary Care, Vaccines & Supplements", amount: 15000 }
-    ]
+    presetCat: "CATTLE_FULL",
+    mIncome: 62000, mOpEx: 22000, mWages: 5000
   },
   {
     keywords: ["pig", "piggery", "শূকর"],
     sector: "Farming / Livestock (Fish, Poultry, Duckery, Goat, Cattle)",
-    presetCat: "AGRI_FISH",
-    mIncome: 50000, mOpEx: 16000, mWages: 4000,
-    items: [
-      { name: "Improved Breed Piglets Stock", amount: 75000 },
-      { name: "Piggery Sty / Concrete Shed Construction", amount: 80000 },
-      { name: "Balanced Pig Feed & Supplements", amount: 50000 },
-      { name: "Water Pipe, Drinkers & Cleaning Tools", amount: 18000 },
-      { name: "Vaccines & Veterinary Medicines", amount: 12000 }
-    ]
+    presetCat: "PIGGERY_FULL",
+    mIncome: 52000, mOpEx: 18000, mWages: 4000
   },
   {
     keywords: ["agriculture", "vegetable", "paddy", "maize", "crop", "horticulture", "rubber plantation", "areca", "polyhouse", "nursery", "mushroom", "কৃষি", "চাষ"],
     sector: "Agriculture & Crop Cultivation (Paddy, Vegetables, Plantation, Polyhouse)",
     presetCat: "AGRICULTURE",
-    mIncome: 52000, mOpEx: 14000, mWages: 5000,
-    items: null
+    mIncome: 54000, mOpEx: 15000, mWages: 5000
   },
   {
     keywords: ["bhusimal", "grocery", "provision", "kirana", "ration", "daily needs", "general store", "মুদি"],
     sector: "Bhusimal / Grocery & Provision Store",
     presetCat: "BHUSIMAL",
-    mIncome: 75000, mOpEx: 46000, mWages: 5000,
-    items: null
+    mIncome: 75000, mOpEx: 46000, mWages: 5000
   },
   {
     keywords: ["hardware & electrical", "hardware and electrical", "composite"],
     sector: "Hardware & Electrical Store",
     presetCat: "HW_ELEC_COMBO",
-    mIncome: 85000, mOpEx: 52000, mWages: 6000,
-    items: null
+    mIncome: 85000, mOpEx: 52000, mWages: 6000
   },
   {
     keywords: ["hardware", "building material", "cement", "tmt", "sanitary", "plumbing", "হার্ডওয়্যার"],
     sector: "Hardware & Building Materials",
     presetCat: "HARDWARE",
-    mIncome: 90000, mOpEx: 56000, mWages: 6500,
-    items: null
+    mIncome: 90000, mOpEx: 56000, mWages: 6500
   },
   {
     keywords: ["electrical", "electronic", "wiring", "switchgear", "lighting", "inverter", "ইলেকট্রিক্যাল"],
     sector: "Electrical & Electronics",
     presetCat: "ELECTRICAL",
-    mIncome: 82000, mOpEx: 48000, mWages: 6000,
-    items: null
+    mIncome: 82000, mOpEx: 48000, mWages: 6000
   },
   {
     keywords: ["ev auto", "e-rickshaw", "e rickshaw", "battery auto", "auto", "toto", "transport", "vehicle", "taxi", "car", "bolero", "pickup", "অটো", "টোটো"],
     sector: "Service / Transport",
     presetCat: "TRANSPORT",
-    mIncome: 36000, mOpEx: 4500, mWages: 0,
-    items: null
+    mIncome: 38000, mOpEx: 4500, mWages: 0
   },
   {
     keywords: ["rubber scrap", "scrap machine", "crepe", "rubber sheet", "manufacturing", "mill", "রাবার"],
     sector: "Manufacturing",
     presetCat: "MANUFACTURING",
-    mIncome: 68000, mOpEx: 28000, mWages: 8000,
-    items: null
+    mIncome: 68000, mOpEx: 28000, mWages: 8000
   },
   {
     keywords: ["bakery", "confectionery", "food", "sweet", "hotel", "restaurant", "fast food", "catering", "rice mill", "flour mill", "বেকারি"],
     sector: "Food Processing",
     presetCat: "FOOD",
-    mIncome: 72000, mOpEx: 34000, mWages: 9000,
-    items: null
+    mIncome: 72000, mOpEx: 34000, mWages: 9000
   },
   {
     keywords: ["cloth", "garment", "readymade", "jeans", "shirt", "saree", "textile", "retail", "shop", "store", "বস্ত্র", "দোকান"],
     sector: "Trading / Retail",
     presetCat: "TRADING",
-    mIncome: 65000, mOpEx: 36000, mWages: 5000,
-    items: null
-  },
-  {
-    keywords: ["dtp", "xerox", "computer", "csc", "digital", "cyber", "printing", "studio", "salon", "parlour", "tailoring", "service"],
-    sector: "Service / Transport",
-    presetCat: "TRANSPORT",
-    mIncome: 45000, mOpEx: 11000, mWages: 5000,
-    items: [
-      { name: "Computers, Laptop & Software Setup", amount: 110000 },
-      { name: "Heavy Duty Xerox & Colour Printer", amount: 95000 },
-      { name: "Lamination, Spiral Binding & Cutter", amount: 22000 },
-      { name: "Online UPS, Inverter & Battery Backup", amount: 38000 },
-      { name: "Counter, Chairs & Interior Setup", amount: 35000 }
-    ]
+    mIncome: 65000, mOpEx: 36000, mWages: 5000
   }
 ];
 
+let subItems = [];
+let wcItems = [];
 let lastAutoMatchedKey = "";
+
+function renderWcPresetsOnly() {
+  const wcCatEl = document.getElementById("wcSectorPresetCat");
+  const cat = wcCatEl ? wcCatEl.value : document.getElementById("sectorPresetCat").value;
+  const bundle = SECTOR_ITEM_PRESETS[cat] || { working: [] };
+  const wcWrap = document.getElementById("wcPresetButtons");
+  if (wcWrap) {
+    wcWrap.innerHTML = (bundle.working || []).map(obj => {
+      const safeName = obj.name.replace(/'/g, "\\'");
+      const safeSpec = (obj.spec || "").replace(/'/g, "\\'");
+      return `<button type="button" onclick="quickAddWcItem('${safeName}', '${safeSpec}', ${obj.amount})" style="background:#dcfce7; color:#14532d; border:1px solid #86efac; border-radius:3px; padding:2px 6px; font-size:10px; cursor:pointer;">+ ${escapeHtml(obj.name)} (Rs.${obj.amount.toLocaleString("en-IN")})</button>`;
+    }).join("");
+  }
+}
+
+function loadWcSectorBundle() {
+  const wcCatEl = document.getElementById("wcSectorPresetCat");
+  const cat = wcCatEl ? wcCatEl.value : document.getElementById("sectorPresetCat").value;
+  const bundle = SECTOR_ITEM_PRESETS[cat];
+  if (!bundle) return;
+  if (bundle.wcSubtitle && document.getElementById("wcSubtitle")) {
+    document.getElementById("wcSubtitle").value = bundle.wcSubtitle;
+  }
+  wcItems = (bundle.working || []).map(x => ({ name: x.name, spec: x.spec || "", amount: x.amount }));
+  renderWcItemsUI();
+  calc();
+}
+
+function renderSectorPresets() {
+  const cat = document.getElementById("sectorPresetCat").value;
+  const wcCatEl = document.getElementById("wcSectorPresetCat");
+  if (wcCatEl && SECTOR_ITEM_PRESETS[cat]) {
+    wcCatEl.value = cat;
+  }
+  const bundle = SECTOR_ITEM_PRESETS[cat] || { fixed: [], working: [] };
+
+  const fcWrap = document.getElementById("sectorPresetButtons");
+  if (fcWrap) {
+    fcWrap.innerHTML = (bundle.fixed || []).map(obj => {
+      const safeName = obj.name.replace(/'/g, "\\'");
+      const safeSpec = (obj.spec || "").replace(/'/g, "\\'");
+      return `<button type="button" onclick="quickAddItem('${safeName}', '${safeSpec}', ${obj.amount})" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:3px; padding:2px 6px; font-size:10px; cursor:pointer;">+ ${escapeHtml(obj.name)} (Rs.${obj.amount.toLocaleString("en-IN")})</button>`;
+    }).join("");
+  }
+  renderWcPresetsOnly();
+}
+
+function loadSectorBundle() {
+  const cat = document.getElementById("sectorPresetCat").value;
+  const wcCatEl = document.getElementById("wcSectorPresetCat");
+  if (wcCatEl && SECTOR_ITEM_PRESETS[cat]) {
+    wcCatEl.value = cat;
+  }
+  const bundle = SECTOR_ITEM_PRESETS[cat];
+  if (!bundle) return;
+
+  document.getElementById("item2Cost").value = 0;
+  if (bundle.wcSubtitle && document.getElementById("wcSubtitle")) {
+    document.getElementById("wcSubtitle").value = bundle.wcSubtitle;
+  }
+  subItems = (bundle.fixed || []).map(x => ({ name: x.name, spec: x.spec || "", amount: x.amount }));
+  wcItems = (bundle.working || []).map(x => ({ name: x.name, spec: x.spec || "", amount: x.amount }));
+
+  renderSubItemsUI();
+  renderWcItemsUI();
+  calc();
+}
+
+function syncSubItemsSummary() {
+  const item1Input = document.getElementById("item1Cost");
+  const hint = document.getElementById("subItemsHint");
+  if (subItems.length > 0) {
+    item1Input.readOnly = true;
+    item1Input.style.background = "#f1f5f9";
+    const totalSub = subItems.reduce((acc, it) => acc + (+it.amount || 0), 0);
+    item1Input.value = totalSub;
+    hint.innerHTML = `<b>${subItems.length} Fixed Capital item(s)</b> — Subtotal: <b>${fmt(totalSub)}</b>.`;
+  } else {
+    item1Input.readOnly = false;
+    item1Input.style.background = "#ffffff";
+    hint.innerText = "Click + Row or any chip above to add itemized Fixed Capital rows.";
+  }
+}
+
+function renderSubItemsUI() {
+  const wrap = document.getElementById("subItemsList");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  syncSubItemsSummary();
+
+  subItems.forEach((it, idx) => {
+    const card = document.createElement("div");
+    card.style.cssText = "background:#ffffff; border:1px solid #cbd5e1; border-radius:4px; padding:5px 6px; display:flex; flex-direction:column; gap:4px;";
+    card.innerHTML = `
+      <div style="display:grid; grid-template-columns: 20px 1.35fr 0.85fr auto; gap:4px; align-items:center;">
+        <span style="font-size:11px; font-weight:700; color:#1e3a8a;">${idx + 1}.</span>
+        <input type="text" value="${escapeHtml(it.name || "")}" placeholder="Item Description" oninput="updateSubItem(${idx}, 'name', this.value)" style="padding:4px 6px; font-size:11.5px; font-weight:600;">
+        <input type="number" step="500" min="0" value="${it.amount === "" ? "" : it.amount}" placeholder="Cost (Rs.)" oninput="updateSubItem(${idx}, 'amount', this.value)" style="padding:4px 6px; font-size:11.5px;">
+        <button type="button" onclick="removeSubItem(${idx})" title="Remove" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:4px; padding:4px 7px; font-size:11.5px; font-weight:700; cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding-left:24px;">
+        <input type="text" value="${escapeHtml(it.spec || "")}" placeholder="Particulars / Specification (e.g. Earthwork, 2 HP pump...)" oninput="updateSubItem(${idx}, 'spec', this.value)" style="padding:3.5px 6px; font-size:11px; color:#475569; background:#f8fafc;">
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function addFromQuickInputs() {
+  const nameEl = document.getElementById("newItemName");
+  const specEl = document.getElementById("newItemSpec");
+  const amtEl = document.getElementById("newItemAmt");
+  const n = (nameEl.value || "").trim();
+  const s = (specEl.value || "").trim();
+  const a = amtEl.value === "" ? 0 : (+amtEl.value || 0);
+  addSubItem(n, s, a);
+  nameEl.value = "";
+  specEl.value = "";
+  amtEl.value = "";
+  nameEl.focus();
+}
+
+function addSubItem(name = "", spec = "", amount = 0) {
+  if (subItems.length === 0) {
+    document.getElementById("item1Cost").value = 0;
+  }
+  subItems.push({ name, spec, amount });
+  renderSubItemsUI();
+  calc();
+}
+
+function quickAddItem(name, spec = "", amount = 15000) {
+  addSubItem(name, spec, amount);
+}
+
+function clearAllSubItems() {
+  subItems = [];
+  document.getElementById("item1Cost").value = 0;
+  renderSubItemsUI();
+  calc();
+}
+
+function updateSubItem(idx, field, val) {
+  if (!subItems[idx]) return;
+  if (field === "amount") {
+    subItems[idx].amount = val === "" ? 0 : (+val || 0);
+  } else {
+    subItems[idx][field] = val;
+  }
+  syncSubItemsSummary();
+  calc();
+}
+
+function removeSubItem(idx) {
+  subItems.splice(idx, 1);
+  if (subItems.length === 0) {
+    document.getElementById("item1Cost").value = 0;
+  }
+  renderSubItemsUI();
+  calc();
+}
+
+// --- WORKING CAPITAL ITEMIZED ROWS ---
+function syncWcItemsSummary() {
+  const wcInput = document.getElementById("workCap");
+  const hint = document.getElementById("wcItemsHint");
+  if (!wcInput || !hint) return;
+  if (wcItems.length > 0) {
+    wcInput.readOnly = true;
+    wcInput.style.background = "#dcfce7";
+    const totalWc = wcItems.reduce((acc, it) => acc + (+it.amount || 0), 0);
+    wcInput.value = totalWc;
+    hint.innerHTML = `<b>${wcItems.length} Working Capital item(s)</b> — Total: <b>${fmt(totalWc)}</b>.`;
+  } else {
+    wcInput.readOnly = false;
+    wcInput.style.background = "#ffffff";
+    hint.innerText = "Click + Row or any green chip above to add itemized Working Capital rows.";
+  }
+}
+
+function renderWcItemsUI() {
+  const wrap = document.getElementById("wcItemsList");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  syncWcItemsSummary();
+
+  wcItems.forEach((it, idx) => {
+    const card = document.createElement("div");
+    card.style.cssText = "background:#ffffff; border:1px solid #86efac; border-radius:4px; padding:5px 6px; display:flex; flex-direction:column; gap:4px;";
+    card.innerHTML = `
+      <div style="display:grid; grid-template-columns: 20px 1.35fr 0.85fr auto; gap:4px; align-items:center;">
+        <span style="font-size:11px; font-weight:700; color:#166534;">${idx + 1}.</span>
+        <input type="text" value="${escapeHtml(it.name || "")}" placeholder="Item Description" oninput="updateWcItem(${idx}, 'name', this.value)" style="padding:4px 6px; font-size:11.5px; font-weight:600;">
+        <input type="number" step="500" min="0" value="${it.amount === "" ? "" : it.amount}" placeholder="Cost (Rs.)" oninput="updateWcItem(${idx}, 'amount', this.value)" style="padding:4px 6px; font-size:11.5px;">
+        <button type="button" onclick="removeWcItem(${idx})" title="Remove" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:4px; padding:4px 7px; font-size:11.5px; font-weight:700; cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding-left:24px;">
+        <input type="text" value="${escapeHtml(it.spec || "")}" placeholder="Particulars / Specification (e.g. Feed, seeds, wages...)" oninput="updateWcItem(${idx}, 'spec', this.value)" style="padding:3.5px 6px; font-size:11px; color:#475569; background:#f8fafc;">
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function addWcFromQuickInputs() {
+  const nameEl = document.getElementById("newWcName");
+  const specEl = document.getElementById("newWcSpec");
+  const amtEl = document.getElementById("newWcAmt");
+  const n = (nameEl.value || "").trim();
+  const s = (specEl.value || "").trim();
+  const a = amtEl.value === "" ? 0 : (+amtEl.value || 0);
+  addWcItem(n, s, a);
+  nameEl.value = "";
+  specEl.value = "";
+  amtEl.value = "";
+  nameEl.focus();
+}
+
+function addWcItem(name = "", spec = "", amount = 0) {
+  if (wcItems.length === 0) {
+    document.getElementById("workCap").value = 0;
+  }
+  wcItems.push({ name, spec, amount });
+  renderWcItemsUI();
+  calc();
+}
+
+function quickAddWcItem(name, spec = "", amount = 15000) {
+  addWcItem(name, spec, amount);
+}
+
+function clearAllWcItems() {
+  wcItems = [];
+  document.getElementById("workCap").value = 0;
+  renderWcItemsUI();
+  calc();
+}
+
+function updateWcItem(idx, field, val) {
+  if (!wcItems[idx]) return;
+  if (field === "amount") {
+    wcItems[idx].amount = val === "" ? 0 : (+val || 0);
+  } else {
+    wcItems[idx][field] = val;
+  }
+  syncWcItemsSummary();
+  calc();
+}
+
+function removeWcItem(idx) {
+  wcItems.splice(idx, 1);
+  if (wcItems.length === 0) {
+    document.getElementById("workCap").value = 0;
+  }
+  renderWcItemsUI();
+  calc();
+}
 
 function autoGenerateFromProjectText(val, forceApply = false) {
   const autoChk = document.getElementById("autoGenerateFromProj");
@@ -1308,13 +1777,13 @@ function autoGenerateFromProjectText(val, forceApply = false) {
   if (!matched) {
     if (statusEl) {
       statusEl.style.display = "block";
-      statusEl.innerHTML = `Custom project name — select Sector below or add items manually.`;
+      statusEl.innerHTML = `Custom project name — select Preset Template or edit Fixed &amp; Working Capital rows freely.`;
     }
     return false;
   }
 
   const ruleKey = matched.presetCat + ":" + matched.keywords[0];
-  if (!forceApply && ruleKey === lastAutoMatchedKey && subItems.length > 0) {
+  if (!forceApply && ruleKey === lastAutoMatchedKey && (subItems.length > 0 || wcItems.length > 0)) {
     return true;
   }
   lastAutoMatchedKey = ruleKey;
@@ -1325,20 +1794,24 @@ function autoGenerateFromProjectText(val, forceApply = false) {
   if (presetEl) presetEl.value = matched.presetCat;
   renderSectorPresets();
 
-  const chosenItems = matched.items || SECTOR_ITEM_PRESETS[matched.presetCat] || [];
+  const bundle = SECTOR_ITEM_PRESETS[matched.presetCat] || { fixed: [], working: [] };
   document.getElementById("item2Cost").value = 0;
-  document.getElementById("workCap").value = 0;
-  subItems = chosenItems.map(x => ({ name: x.name, amount: x.amount }));
+  if (bundle.wcSubtitle && document.getElementById("wcSubtitle")) {
+    document.getElementById("wcSubtitle").value = bundle.wcSubtitle;
+  }
+  subItems = (bundle.fixed || []).map(x => ({ name: x.name, spec: x.spec || "", amount: x.amount }));
+  wcItems = (bundle.working || []).map(x => ({ name: x.name, spec: x.spec || "", amount: x.amount }));
 
   document.getElementById("mIncome").value = matched.mIncome;
   document.getElementById("mOpEx").value = matched.mOpEx;
   document.getElementById("mWages").value = matched.mWages;
 
   renderSubItemsUI();
+  renderWcItemsUI();
 
   if (statusEl) {
     statusEl.style.display = "block";
-    statusEl.innerHTML = `Auto-generated <b>${subItems.length} items</b> &amp; financials for <b>${escapeHtml(matched.sector)}</b>.`;
+    statusEl.innerHTML = `Auto-generated <b>${subItems.length} Fixed</b> &amp; <b>${wcItems.length} Working Capital</b> items.`;
   }
   return true;
 }
@@ -1354,222 +1827,11 @@ function syncProjFromCover(val) {
   calc();
 }
 
-
-const SECTOR_ITEM_PRESETS = {
-  TRANSPORT: [
-    { name: "Vehicle / Machinery Cost", amount: 399500 },
-    { name: "Insurance & Other Papers", amount: 14500 },
-    { name: "Registration Charges", amount: 6500 },
-    { name: "Battery & Charger Set", amount: 45000 },
-    { name: "GPS & Digital Meter", amount: 6500 },
-    { name: "Accessories", amount: 8500 }
-  ],
-  HARDWARE: [
-    { name: "Cement Stock (OPC / PPC Bags)", amount: 95000 },
-    { name: "TMT Steel Bars & Binding Wire", amount: 110000 },
-    { name: "Bricks, Sand & Stone Aggregates", amount: 65000 },
-    { name: "PVC / GI Pipes & Plumbing Fittings", amount: 55000 },
-    { name: "Door Locks, Hinges, Bolts & Handles", amount: 42000 },
-    { name: "Nails, Screws, Fasteners & Hand Tools", amount: 35000 },
-    { name: "Heavy Duty Racks, Counter & Weighing Scale", amount: 48000 }
-  ],
-  ELECTRICAL: [
-    { name: "Copper Electrical Wires & Armoured Cables", amount: 90000 },
-    { name: "Modular Switches, Sockets & Cover Plates", amount: 52000 },
-    { name: "MCB, MCCB, RCCB & Distribution Boards", amount: 48000 },
-    { name: "LED Bulbs, Tube Lights, Panels & Floodlights", amount: 55000 },
-    { name: "Ceiling Fans, Exhaust Fans & Pedestal Fans", amount: 46000 },
-    { name: "Inverters, Batteries, Stabilizers & Extension Boards", amount: 62000 },
-    { name: "Electrical Tester, Multimeter, Pliers & Display Racks", amount: 34000 }
-  ],
-  HW_ELEC_COMBO: [
-    { name: "Cement & TMT Steel / Structural Items", amount: 120000 },
-    { name: "PVC / UPVC Pipes & Sanitary Fittings", amount: 55000 },
-    { name: "Locks, Hinges, Screws & Hardware Tools", amount: 45000 },
-    { name: "Electrical Wires, Switches, MCB & DB Box", amount: 75000 },
-    { name: "LED Lights, Fans & Inverter / Stabilizer", amount: 65000 },
-    { name: "Display Racks, Counters & Shop Setup", amount: 40000 }
-  ],
-  BHUSIMAL: [
-    { name: "Rice, Atta, Maida & Suji Stock", amount: 75000 },
-    { name: "Dal (Masoor, Moong, Arhar, Chana) & Pulses", amount: 48000 },
-    { name: "Mustard Oil, Refined Oil & Ghee Stock", amount: 55000 },
-    { name: "Sugar, Salt, Tea Leaves & Spices (Masala)", amount: 42000 },
-    { name: "Soap, Detergent, Shampoo & Daily Toiletries", amount: 35000 },
-    { name: "Biscuits, Snacks, Noodles & Packaged Foods", amount: 30000 },
-    { name: "Shop Racks, Storage Drums, Counter & Digital Scale", amount: 45000 }
-  ],
-  AGRICULTURE: [
-    { name: "Power Tiller / Mini Tractor & Ploughing Implements", amount: 145000 },
-    { name: "Solar / Electric Irrigation Water Pump & Pipes", amount: 55000 },
-    { name: "High-Yield Seeds, Saplings & Planting Materials", amount: 32000 },
-    { name: "Organic Manure, Vermicompost & Bio-Fertilizers", amount: 38000 },
-    { name: "Battery Sprayer, Brush Cutter & Farming Tools", amount: 28000 },
-    { name: "Land Preparation, Fencing & Polyhouse / Shade Net", amount: 65000 },
-    { name: "Harvesting Crates, Tarpaulin & Storage Setup", amount: 22000 }
-  ],
-  MANUFACTURING: [
-    { name: "Rubber Scrap Machine Cost", amount: 240000 },
-    { name: "Electric Motor & Control Panel", amount: 38000 },
-    { name: "Cutting & Grinding Attachment", amount: 45000 },
-    { name: "Welding & Fabrication Set", amount: 24000 },
-    { name: "Installation, Tools & Wiring", amount: 18000 }
-  ],
-  TRADING: [
-    { name: "Jeans Stock", amount: 85000 },
-    { name: "Shirt Stock", amount: 65000 },
-    { name: "T-Shirt Stock", amount: 55000 },
-    { name: "Trouser Stock", amount: 50000 },
-    { name: "Pant Stock", amount: 45000 },
-    { name: "Display Racks & Shop Setup", amount: 35000 }
-  ],
-  FOOD: [
-    { name: "Bakery Oven / Processing Machine", amount: 210000 },
-    { name: "Dough Mixer / Flour Pulverizer", amount: 75000 },
-    { name: "Sealing & Weighing Equipment", amount: 28000 },
-    { name: "Raw Material & Packaging Stock", amount: 45000 },
-    { name: "Utensils, Trays & Setup", amount: 22000 }
-  ],
-  AGRI_FISH: [
-    { name: "Fish Fingerlings & Pond Setup", amount: 75000 },
-    { name: "Poultry / Broiler Chicks Stock", amount: 45000 },
-    { name: "Duckery (Ducklings & Water Shed)", amount: 40000 },
-    { name: "Goat Farming (Goats & Shed)", amount: 85000 },
-    { name: "Cattle / Dairy (Cows & Shed)", amount: 140000 },
-    { name: "Piggery (Piglets & Sty)", amount: 65000 },
-    { name: "Feed (Fish / Poultry / Cattle / Goat Feed)", amount: 50000 },
-    { name: "Medicines, Vaccines & Supplements", amount: 12000 }
-  ]
-};
-
-function renderSectorPresets() {
-  const cat = document.getElementById("sectorPresetCat").value;
-  const wrap = document.getElementById("sectorPresetButtons");
-  if (!wrap) return;
-  const items = SECTOR_ITEM_PRESETS[cat] || [];
-  wrap.innerHTML = items.map(obj => {
-    const safeName = obj.name.replace(/'/g, "\\'");
-    return `<button type="button" onclick="quickAddItem('${safeName}', ${obj.amount})" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:3px; padding:2.5px 6.5px; font-size:10.5px; cursor:pointer;">+ ${obj.name} (Rs.${obj.amount.toLocaleString("en-IN")})</button>`;
-  }).join("");
-}
-
-function loadSectorBundle() {
-  const cat = document.getElementById("sectorPresetCat").value;
-  const items = SECTOR_ITEM_PRESETS[cat] || [];
-  if (!items.length) return;
-  document.getElementById("item2Cost").value = 0;
-  subItems = items.map(x => ({ name: x.name, amount: x.amount }));
-  renderSubItemsUI();
-  calc();
-}
-
-let subItems = [];
-
-function syncSubItemsSummary() {
-  const item1Input = document.getElementById("item1Cost");
-  const item2Input = document.getElementById("item2Cost");
-  const hint = document.getElementById("subItemsHint");
-  if (subItems.length > 0) {
-    item1Input.readOnly = true;
-    item1Input.style.background = "#f1f5f9";
-    item2Input.readOnly = true;
-    item2Input.style.background = "#f1f5f9";
-    item2Input.value = 0;
-    const totalSub = subItems.reduce((acc, it) => acc + (+it.amount || 0), 0);
-    item1Input.value = totalSub;
-    hint.innerHTML = `<b>${subItems.length} item(s) active (a, b, c...)</b> — Total Fixed Capital: <b>${fmt(totalSub)}</b>. Type or use &uarr;&darr; arrows smoothly.`;
-  } else {
-    item1Input.readOnly = false;
-    item1Input.style.background = "#ffffff";
-    item2Input.readOnly = false;
-    item2Input.style.background = "#ffffff";
-    hint.innerText = "Click Load Sector Set, click any item button, or add your own custom rows (a, b, c, d, e...).";
-  }
-}
-
-function renderSubItemsUI() {
-  const wrap = document.getElementById("subItemsList");
-  wrap.innerHTML = "";
-  syncSubItemsSummary();
-
-  subItems.forEach((it, idx) => {
-    const letter = String.fromCharCode(97 + idx) + ")";
-    const row = document.createElement("div");
-    row.style.cssText = "display:grid; grid-template-columns: 22px 1.35fr 1fr auto; gap:5px; align-items:center;";
-    row.innerHTML = `
-      <span style="font-size:11.5px; font-weight:700; color:#1e3a8a;">${letter}</span>
-      <input type="text" value="${(it.name || "").replace(/"/g, '&quot;')}" placeholder="Item name" oninput="updateSubItem(${idx}, 'name', this.value)" style="padding:5px 7px; font-size:12px;">
-      <input type="number" step="100" min="0" value="${it.amount === "" ? "" : it.amount}" placeholder="Amount (Rs.)" oninput="updateSubItem(${idx}, 'amount', this.value)" style="padding:5px 7px; font-size:12px;">
-      <button type="button" onclick="removeSubItem(${idx})" title="Remove" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:4px; padding:5px 8px; font-size:12px; font-weight:700; cursor:pointer;">&times;</button>
-    `;
-    wrap.appendChild(row);
-  });
-}
-
-function addFromQuickInputs() {
-  const nameEl = document.getElementById("newItemName");
-  const amtEl = document.getElementById("newItemAmt");
-  const n = (nameEl.value || "").trim();
-  const a = amtEl.value === "" ? 0 : (+amtEl.value || 0);
-  if (!n && !a) {
-    addSubItem("", 0);
-    return;
-  }
-  addSubItem(n, a);
-  nameEl.value = "";
-  amtEl.value = "";
-  nameEl.focus();
-}
-
-function addSubItem(name = "", amount = 0) {
-  if (subItems.length === 0) {
-    document.getElementById("item1Cost").value = 0;
-    document.getElementById("item2Cost").value = 0;
-  }
-  subItems.push({ name, amount });
-  renderSubItemsUI();
-  calc();
-}
-
-function quickAddItem(name, amount = 15000) {
-  addSubItem(name, amount);
-}
-
-function clearAllSubItems() {
-  subItems = [];
-  document.getElementById("item1Cost").value = 0;
-  document.getElementById("item2Cost").value = 0;
-  renderSubItemsUI();
-  calc();
-}
-
-function updateSubItem(idx, field, val) {
-  if (!subItems[idx]) return;
-  if (field === "amount") {
-    subItems[idx].amount = val === "" ? 0 : (+val || 0);
-  } else {
-    subItems[idx].name = val;
-  }
-  // Update totals WITHOUT rebuilding DOM inputs so typing and up/down arrows never lose focus!
-  syncSubItemsSummary();
-  calc();
-}
-
-function removeSubItem(idx) {
-  subItems.splice(idx, 1);
-  if (subItems.length === 0) {
-    document.getElementById("item1Cost").value = 0;
-    document.getElementById("item2Cost").value = 0;
-  }
-  renderSubItemsUI();
-  calc();
-}
-
 function onSectorChange() {
   const sec = document.getElementById("sector").value;
   const presetSel = document.getElementById("sectorPresetCat");
   if (presetSel) {
-    if (sec.startsWith("Farming")) presetSel.value = "AGRI_FISH";
+    if (sec.startsWith("Farming")) presetSel.value = "FISHERIES_FULL";
     else if (sec.startsWith("Service")) presetSel.value = "TRANSPORT";
     else if (sec.startsWith("Hardware & Electrical")) presetSel.value = "HW_ELEC_COMBO";
     else if (sec.startsWith("Hardware")) presetSel.value = "HARDWARE";
@@ -1584,9 +1846,42 @@ function onSectorChange() {
   calc();
 }
 
+function editFcCellFromTable(idx, field, rawText) {
+  const val = (rawText || "").trim();
+  if (subItems.length === 0) {
+    const amt = +document.getElementById("item1Cost").value || 0;
+    subItems = [{ name: "Machinery / Setup / Equipment Cost", spec: "One-time fixed asset setup", amount: amt }];
+  }
+  if (!subItems[idx]) return;
+  if (field === "amount") {
+    const num = parseFloat(val.replace(/[^0-9.]/g, "")) || 0;
+    subItems[idx].amount = num;
+  } else {
+    subItems[idx][field] = val;
+  }
+  renderSubItemsUI();
+  calc();
+}
+
+function editWcCellFromTable(idx, field, rawText) {
+  const val = (rawText || "").trim();
+  if (wcItems.length === 0) {
+    const amt = +document.getElementById("workCap").value || 0;
+    wcItems = [{ name: "Operational Working Capital / Stock", spec: "Operational expenses", amount: amt }];
+  }
+  if (!wcItems[idx]) return;
+  if (field === "amount") {
+    const num = parseFloat(val.replace(/[^0-9.]/g, "")) || 0;
+    wcItems[idx].amount = num;
+  } else {
+    wcItems[idx][field] = val;
+  }
+  renderWcItemsUI();
+  calc();
+}
+
 function calc() {
   const schemeKey = document.getElementById("scheme").value;
-  const schemeObj = SCHEMES[schemeKey];
   const titlePrefix = (document.getElementById("titlePrefix")?.value || "").trim();
   const rawName = (document.getElementById("name").value || "").trim();
   const name = [titlePrefix, rawName].filter(Boolean).join(" ");
@@ -1605,6 +1900,7 @@ function calc() {
   const item2Cost = +document.getElementById("item2Cost").value || 0;
   const workCap = +document.getElementById("workCap").value || 0;
   const land = document.getElementById("land").value || "Own";
+  const wcSubtitle = (document.getElementById("wcSubtitle")?.value || "").trim();
 
   const marginPct = +document.getElementById("marginPct").value || 0;
   const tenure = parseInt(document.getElementById("tenure").value, 10) || 5;
@@ -1691,7 +1987,7 @@ function calc() {
   document.getElementById("t_sector").innerText = sector;
   document.getElementById("t_cost").innerText = fmt(totalCost);
   document.getElementById("t_fixed").innerText = fmt(fixedCap);
-  document.getElementById("t_work_lbl").innerText = schemeKey === "GROCERY" ? "8. Working Capital (Grocery Stock)" : "8. Working Capital";
+  document.getElementById("t_work_lbl").innerText = "8. Working Capital";
   document.getElementById("t_work").innerText = fmt(workCap);
   document.getElementById("t_loan_lbl").innerText = `9. Bank Loan (${loanPct.toFixed(1).replace(/\.0$/, '')}%)`;
   document.getElementById("t_loan").innerText = fmt(loan);
@@ -1705,34 +2001,77 @@ function calc() {
   document.getElementById("t_net_prof").innerText = fmt(aNet);
   document.getElementById("t_dscr").innerText = dscr;
 
-  // Page 3
+  // Page 3 — Table 1: Fixed Capital Costs
+  document.getElementById("fc_head_tot").innerText = fmt(fixedCap);
   const secATbody = document.getElementById("secA_tbody");
-  const item1Lbl = document.getElementById("lblItem1").innerText.replace(" (Rs.)", "");
-  const item2Lbl = document.getElementById("lblItem2").innerText.replace(" (Rs.)", "");
-  const letterFor = idx => String.fromCharCode(97 + idx) + ")";
-
-  let assetRows = [];
+  let fcRows = [];
   if (subItems.length > 0) {
     subItems.forEach((it, idx) => {
-      const lbl = (it.name && it.name.trim()) ? it.name.trim() : `Option ${idx + 1}`;
-      assetRows.push({ label: `${letterFor(assetRows.length)} ${lbl}`, amount: +it.amount || 0 });
+      fcRows.push({
+        name: (it.name && it.name.trim()) ? it.name.trim() : `Fixed Item ${idx + 1}`,
+        spec: (it.spec && it.spec.trim()) ? it.spec.trim() : "-",
+        amount: +it.amount || 0
+      });
     });
     if (item2Cost > 0) {
-      assetRows.push({ label: `${letterFor(assetRows.length)} ${item2Lbl}`, amount: item2Cost });
+      fcRows.push({ name: "Other Setup / Registration Charges", spec: "Miscellaneous setup & documentation", amount: item2Cost });
     }
   } else {
-    assetRows.push({ label: `a) ${item1Lbl}`, amount: item1Cost });
-    assetRows.push({ label: `b) ${item2Lbl}`, amount: item2Cost });
+    fcRows.push({ name: "Machinery / Setup / Equipment Cost", spec: "One-time fixed asset setup", amount: item1Cost });
+    if (item2Cost > 0) {
+      fcRows.push({ name: "Tools / Insurance / Registration", spec: "Supporting equipment & statutory papers", amount: item2Cost });
+    }
   }
 
-  secATbody.innerHTML = `
-    <tr><td>1</td><td>Land &amp; Building / Shop Premises</td><td class="num">${land}</td></tr>
-    <tr><td>2</td><td><b>Fixed Assets / Machinery / Stock / Items:</b></td><td></td></tr>
-    ${assetRows.map(r => `<tr><td></td><td>${r.label}</td><td class="num">${fmt(r.amount)}</td></tr>`).join("")}
-  `;
-  document.getElementById("b_fixed").innerText = fmt(fixedCap);
+  let fcHtml = fcRows.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td contenteditable="true" onblur="editFcCellFromTable(${i}, 'name', this.innerText)" style="font-weight:700; cursor:text;">${escapeHtml(r.name)}</td>
+      <td contenteditable="true" onblur="editFcCellFromTable(${i}, 'spec', this.innerText)" style="cursor:text;">${escapeHtml(r.spec)}</td>
+      <td class="num" contenteditable="true" onblur="editFcCellFromTable(${i}, 'amount', this.innerText)" style="cursor:text;">${numFmt(r.amount)}</td>
+    </tr>
+  `).join("");
+  if (land && land.trim().toLowerCase() !== "own") {
+    fcHtml += `<tr><td>${fcRows.length + 1}</td><td><b>Land &amp; Building / Premises</b></td><td>Lease / Rent / Site arrangement</td><td class="num">${escapeHtml(land)}</td></tr>`;
+  }
+  secATbody.innerHTML = fcHtml;
+  document.getElementById("b_fixed").innerText = numFmt(fixedCap);
+
+  // Page 3 — Table 2: Working Capital Costs
+  const wcWrap = document.getElementById("wc_table_wrap");
+  const secWcTbody = document.getElementById("secWC_tbody");
+  document.getElementById("wc_head_tot").innerText = fmt(workCap);
+  document.getElementById("wc_cycle_note").innerText = wcSubtitle ? `(${wcSubtitle})` : "";
+
+  if (wcItems.length > 0 || workCap > 0) {
+    wcWrap.style.display = "block";
+    let wcRows = [];
+    if (wcItems.length > 0) {
+      wcItems.forEach((it, idx) => {
+        wcRows.push({
+          name: (it.name && it.name.trim()) ? it.name.trim() : `Working Capital Item ${idx + 1}`,
+          spec: (it.spec && it.spec.trim()) ? it.spec.trim() : "-",
+          amount: +it.amount || 0
+        });
+      });
+    } else {
+      wcRows.push({ name: "Operational Working Capital / Stock", spec: "Raw materials, feed, stock & day-to-day operational expenses", amount: workCap });
+    }
+    secWcTbody.innerHTML = wcRows.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td contenteditable="true" onblur="editWcCellFromTable(${i}, 'name', this.innerText)" style="font-weight:700; cursor:text;">${escapeHtml(r.name)}</td>
+        <td contenteditable="true" onblur="editWcCellFromTable(${i}, 'spec', this.innerText)" style="cursor:text;">${escapeHtml(r.spec)}</td>
+        <td class="num" contenteditable="true" onblur="editWcCellFromTable(${i}, 'amount', this.innerText)" style="cursor:text;">${numFmt(r.amount)}</td>
+      </tr>
+    `).join("");
+    document.getElementById("b_work_table").innerText = numFmt(workCap);
+  } else {
+    wcWrap.style.display = "none";
+  }
+
   document.getElementById("b_fixed2").innerText = fmt(fixedCap);
-  document.getElementById("b_work_lbl").innerText = schemeKey === "GROCERY" ? "b) Working Capital (Opening Grocery Stock)" : "b) Working Capital";
+  document.getElementById("b_work_lbl").innerText = "b) Working Capital";
   document.getElementById("b_work").innerText = fmt(workCap);
   document.getElementById("b_total").innerText = fmt(totalCost);
 
@@ -1745,7 +2084,7 @@ function calc() {
   // Page 4
   document.getElementById("row_opex").style.display = mOpEx > 0 ? "" : "none";
   document.getElementById("row_wages").style.display = mWages > 0 ? "" : "none";
-  document.getElementById("pr_opex_lbl").innerText = schemeKey === "GROCERY" ? "a) Monthly Grocery Stock Replenishment / Purchase" : "a) Raw Material / Stock Purchase / Fuel / Maintenance";
+  document.getElementById("pr_opex_lbl").innerText = "a) Raw Material / Feed / Stock Purchase / Fuel / Maintenance";
   document.getElementById("pr_m_opex").innerText = fmt(mOpEx);
   document.getElementById("pr_a_opex").innerText = fmt(aOpEx);
   document.getElementById("pr_m_wages").innerText = fmt(mWages);
@@ -1797,6 +2136,7 @@ function calc() {
 renderProjDropdown(false);
 renderSectorPresets();
 applySchemeDefaults();
+loadSectorBundle();
 
 const SAVED_REPORTS_KEY = "msme_project_reports_history_v1";
 const DELETED_REPORTS_KEY = "msme_project_reports_deleted_v1";
@@ -1963,7 +2303,7 @@ function collectCurrentReportData() {
   const ids = [
     "scheme", "titlePrefix", "name", "cat", "areaType", "sector",
     "relType", "guardianName", "addr", "bankName", "emp", "proj",
-    "item1Cost", "item2Cost", "sectorPresetCat", "workCap", "land",
+    "item1Cost", "item2Cost", "sectorPresetCat", "wcSubtitle", "workCap", "land",
     "marginPct", "rate", "tenure", "mIncome", "mOpEx", "mWages", "depRate"
   ];
   ids.forEach(id => {
@@ -1981,7 +2321,8 @@ function collectCurrentReportData() {
     totalCost,
     savedAt,
     fields,
-    subItems: subItems.map(x => ({ name: x.name, amount: +x.amount || 0 }))
+    subItems: subItems.map(x => ({ name: x.name, spec: x.spec || "", amount: +x.amount || 0 })),
+    wcItems: wcItems.map(x => ({ name: x.name, spec: x.spec || "", amount: +x.amount || 0 }))
   };
 }
 
@@ -2014,8 +2355,10 @@ function loadSavedReport(id) {
   }
 
   renderSectorPresets();
-  subItems = Array.isArray(found.subItems) ? found.subItems.map(x => ({ name: x.name, amount: +x.amount || 0 })) : [];
+  subItems = Array.isArray(found.subItems) ? found.subItems.map(x => ({ name: x.name, spec: x.spec || "", amount: +x.amount || 0 })) : [];
+  wcItems = Array.isArray(found.wcItems) ? found.wcItems.map(x => ({ name: x.name, spec: x.spec || "", amount: +x.amount || 0 })) : [];
   renderSubItemsUI();
+  renderWcItemsUI();
   calc();
   syncLoadedReportBanner();
 }
